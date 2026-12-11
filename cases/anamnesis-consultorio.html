@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedRoom Anamnesis: redesenhando o consultório virtual · Emerson Siqueira</title>
+  <meta name="description" content="Case: novos cenários de consultório para o MedRoom Anamnesis, com pesquisa, conversa com médicos, propostas feitas com IA e referência para a equipe 3D." />
+  <meta name="theme-color" content="#141318" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12,600;12,700&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/portfolio-v2.css?v=28" />
+  <style>
+    /* ===== Case · MedRoom Anamnesis — minimalista, guiado por imagem ===== */
+    body { background: var(--bg); }
+    .cz { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+    .cz-text { max-width: 660px; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li, figcaption { text-wrap: pretty; }
+    img { max-width: 100%; }
+
+    /* barra de volta */
+    .cz-top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
+    .cz-top .cz { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+    .cz-back { display: inline-flex; align-items: center; gap: 10px; font-family: var(--chunk); font-weight: 600; font-size: 14px; color: var(--ink-soft); }
+    .cz-back:hover { color: var(--ink); }
+    .cz-back svg { width: 16px; height: 16px; }
+    .cz-top-meta { font-family: var(--pixel); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mute); }
+
+    /* abertura */
+    .cz-hero { padding: clamp(48px, 8vw, 96px) 0 clamp(28px, 4vw, 40px); }
+    .cz-eyebrow { font-family: var(--pixel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mint); }
+    .cz-hero h1 { margin-top: 16px; font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4.8vw, 58px); line-height: 1.06; letter-spacing: -.02em; max-width: 18ch; }
+    .cz-hero .lead { margin-top: 20px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; color: var(--ink-soft); max-width: 600px; }
+
+    /* antes x depois */
+    .ba { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #0d0c10; border: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba .ba-before { clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
+    .ba-line { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); width: 2px; margin-left: -1px; background: var(--cream); pointer-events: none; }
+    .ba-knob { position: absolute; top: 50%; left: var(--p, 50%); width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; background: var(--cream); color: #1a1820; --px: 4px; pointer-events: none; font-family: var(--pixel); font-size: 14px; }
+    .ba-tag { position: absolute; top: 14px; font-family: var(--pixel); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; background: rgba(20,19,24,.78); color: var(--ink); pointer-events: none; }
+    .ba-tag.l { left: 14px; } .ba-tag.r { right: 14px; }
+    .ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .ba input[type="range"]:focus-visible ~ .ba-knob { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .cz-cap { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--ink-mute); }
+
+    /* ficha do projeto, abaixo do antes x depois */
+    .cz-meta { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; border-top: 1px solid var(--line); padding-top: 22px; }
+    .cz-meta dt { font-family: var(--pixel); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
+    .cz-meta dd { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+
+    /* seções */
+    .cz-sec { padding: clamp(64px, 8vw, 110px) 0 0; }
+    .cz-num { font-family: var(--pixel); font-size: 11px; letter-spacing: .1em; color: var(--mint); }
+    .cz-sec h2 { margin-top: 10px; font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; letter-spacing: -.015em; }
+    .cz-sec p.body { margin-top: 16px; font-size: 16.5px; line-height: 1.7; color: var(--ink-soft); }
+    .cz-sec p.body + p.body { margin-top: 12px; }
+    .cz-sec p.body strong { color: var(--ink); font-weight: 600; }
+
+    .cz-full { margin-top: 30px; }
+    .cz-full img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+
+    /* processo: caixas simples */
+    .cz-steps { list-style: none; margin-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .cz-steps li { padding: 20px; border: 1px solid var(--line); background: var(--bg-2); }
+    .cz-steps .n { font-family: var(--pixel); font-size: 11px; letter-spacing: .1em; color: var(--mint); }
+    .cz-steps h3 { margin-top: 10px; font-family: var(--chunk); font-weight: 700; font-size: 17px; line-height: 1.25; color: var(--ink); }
+    .cz-steps p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+
+    /* galerias: imagens na proporção original, sem corte */
+    .cz-refs { margin-top: 30px; columns: 3 220px; column-gap: 12px; }
+    .cz-refs img { display: block; width: 100%; height: auto; margin-bottom: 12px; break-inside: avoid; border: 1px solid var(--line-soft); }
+    .cz-exps { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cz-exps img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); }
+
+    /* detalhe: logo na tela x placa iluminada */
+    .cz-detail { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+    .cz-detail h3 { font-family: var(--chunk); font-weight: 700; font-size: 18px; color: var(--ink); }
+    .cz-detail p { margin-top: 10px; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+    .cz-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cz-pair figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); }
+    .cz-pair figcaption { margin-top: 8px; font-family: var(--pixel); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
+
+    /* resultado */
+    .cz-items { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .cz-items h3 { font-family: var(--chunk); font-weight: 700; font-size: 17px; color: var(--ink); }
+    .cz-items ul { list-style: none; margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
+    .cz-items li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+    .cz-items li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--mint); }
+    .cz-items p { margin-top: 18px; max-width: 660px; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+
+    /* fechamento */
+    .cz-end { margin-top: clamp(56px, 7vw, 88px); padding: 24px 0 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .cz-end p { font-family: var(--serif); font-weight: 600; font-size: 18px; }
+    .cz-end .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* cursor em pixel — mesmo da home */
+    html, body { cursor: url("../assets/cursor/px-arrow.svg?v=4") 0 0, auto; }
+    html body :is(a, button, label) { cursor: url("../assets/cursor/px-hand.svg?v=2") 7 1, pointer; }
+    html body :is(a, button, label):active { cursor: url("../assets/cursor/px-hand-press.svg?v=2") 7 1, pointer; }
+    html body .ba input[type="range"] { cursor: ew-resize; }
+
+    @media (max-width: 900px) {
+      .cz-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cz-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cz-detail { grid-template-columns: 1fr; }
+      .cz-items ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .cz-top-meta { display: none; }
+      .cz-meta, .cz-steps, .cz-exps, .cz-items ul { grid-template-columns: 1fr; }
+      .cz-refs { columns: 2 140px; }
+      .ba { aspect-ratio: 4 / 3; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cz-top">
+  <div class="cz">
+    <a class="cz-back" href="../index.html#projetos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Voltar ao portfólio
+    </a>
+    <span class="cz-top-meta">Case · MedRoom Anamnesis</span>
+  </div>
+</div>
+
+<main>
+  <!-- ABERTURA -->
+  <header class="cz cz-hero">
+    <span class="cz-eyebrow">MedRoom Anamnesis</span>
+    <h1>Redesenhando o consultório virtual de atendimento</h1>
+    <p class="lead">Novo cenário para o simulador onde estudantes de medicina fazem consultas com pacientes virtuais de IA.</p>
+  </header>
+
+  <section class="cz" aria-label="Antes e depois">
+    <div class="ba" id="ba" style="--p:50%">
+      <img src="../assets/cases/anamnesis/resultado-cena.webp" alt="Depois: consultório com marcenaria clara, parede azul, maca, plantas e luz natural, com o paciente virtual sentado à mesa." />
+      <img class="ba-before" src="../assets/cases/anamnesis/antes.webp" alt="Antes: sala toda branca e vazia, com o mesmo paciente virtual à mesa." />
+      <span class="ba-tag l">Antes</span><span class="ba-tag r">Depois</span>
+      <span class="ba-line" aria-hidden="true"></span>
+      <span class="ba-knob px-notch" aria-hidden="true">&lt;&gt;</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois" />
+    </div>
+    <p class="cz-cap">Arraste para comparar o cenário antigo com o novo.</p>
+
+    <dl class="cz-meta">
+      <div><dt>Papel</dt><dd>Product Designer</dd></div>
+      <div><dt>Produto</dt><dd>Simulador de anamnese com pacientes virtuais de IA</dd></div>
+      <div><dt>Com quem</dt><dd>Médicos, time acadêmico e equipe 3D</dd></div>
+      <div><dt>Ferramentas</dt><dd>IA generativa, Photoshop e Figma</dd></div>
+      <div><dt>Etapas</dt><dd>Pesquisa, desenvolvimento, teste e entrega</dd></div>
+      <div><dt>Ano e duração</dt><dd>2026, cerca de 1 semana</dd></div>
+    </dl>
+  </section>
+
+  <!-- 01 PROBLEMA -->
+  <section class="cz cz-sec" aria-labelledby="s1">
+    <div class="cz-text">
+      <span class="cz-num">01</span>
+      <h2 id="s1">O problema</h2>
+      <p class="body">No MedRoom Anamnesis, estudantes de medicina conduzem consultas com pacientes virtuais de IA. Todas as consultas aconteciam na mesma sala, <strong>branca e pouco atrativa</strong>.</p>
+      <p class="body">O pedido de mudança veio do time acadêmico, a partir de queixas de usuários sobre o cenário. A sensação era de uma sala pouco acolhedora, que não ajudava o estudante a se sentir dentro de um consultório.</p>
+      <p class="body">A sala atual continua no produto. A proposta foi criar novos consultórios para que o usuário possa escolher onde atender, de acordo com o tipo de caso de anamnese.</p>
+    </div>
+    <figure class="cz-full">
+      <img src="../assets/cases/anamnesis/antes.webp" alt="Cenário antigo: sala branca e vazia, com o paciente virtual à mesa e a logo do produto sobreposta à imagem." loading="lazy" />
+      <figcaption class="cz-cap">O cenário antigo.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 02 PROCESSO -->
+  <section class="cz cz-sec" aria-labelledby="s2">
+    <span class="cz-num">02</span>
+    <h2 id="s2">Processo</h2>
+    <ol class="cz-steps">
+      <li><span class="n">01</span><h3>Pesquisa</h3><p>Listei o que incomodava na sala atual e busquei referências de consultórios.</p></li>
+      <li><span class="n">02</span><h3>Desenvolvimento</h3><p>Com os médicos, defini o que entra e o que fica de fora do cenário. Com essa lista, gerei propostas com IA, o que deixou a criação das ideias mais rápida.</p></li>
+      <li><span class="n">03</span><h3>Teste</h3><p>Validei as propostas com os médicos e com o time até chegar na versão final.</p></li>
+      <li><span class="n">04</span><h3>Entrega</h3><p>Passei a referência aprovada para a equipe 3D.</p></li>
+    </ol>
+    <div class="cz-refs">
+      <img src="../assets/cases/anamnesis/ref-1.webp" alt="Referência: consultório com mesa, cadeiras e maca." loading="lazy" />
+      <img src="../assets/cases/anamnesis/ref-3.webp" alt="Referência: consultório com iluminação indireta, maca e equipamentos na parede." loading="lazy" />
+      <img src="../assets/cases/anamnesis/ref-6.webp" alt="Referência: sala com maca de madeira e ar-condicionado." loading="lazy" />
+      <img src="../assets/cases/anamnesis/ref-2.webp" alt="Referência: sala clara com maca e marcenaria de madeira." loading="lazy" />
+      <img src="../assets/cases/anamnesis/ref-5.webp" alt="Referência: consultório real pequeno com mesa, maca e pia." loading="lazy" />
+      <img src="../assets/cases/anamnesis/ref-4.webp" alt="Referência: sala de exame com maca, pia e quadro." loading="lazy" />
+    </div>
+    <p class="cz-cap">Referências de consultórios.</p>
+  </section>
+
+  <!-- 03 IA -->
+  <section class="cz cz-sec" aria-labelledby="s3">
+    <div class="cz-text">
+      <span class="cz-num">03</span>
+      <h2 id="s3">Uso de IA</h2>
+      <p class="body">Nas conversas com os médicos, levantei o que faz sentido num consultório: que móveis e utensílios usar, o que precisa estar ao fundo e o que deve ficar de fora. Entraram na lista itens como <strong>maca, pia, dispenser e o coletor amarelo de perfurocortantes</strong>.</p>
+      <p class="body">Com essa lista e as referências, usei IA para gerar variações do consultório já com o paciente virtual em cena. A IA deixou a criação e a revisão das ideias mais rápidas: médicos e time avaliaram algo próximo do resultado final antes de a equipe 3D começar a modelar.</p>
+    </div>
+    <div class="cz-exps">
+      <img src="../assets/cases/anamnesis/exp-1.webp" alt="Proposta 1: consultório com parede verde-água e marcenaria clara." loading="lazy" />
+      <img src="../assets/cases/anamnesis/exp-2.webp" alt="Proposta 2: consultório com poltrona, quadros de anatomia e madeira." loading="lazy" />
+      <img src="../assets/cases/anamnesis/exp-3.webp" alt="Proposta 3: consultório com estante, maca à esquerda e pia." loading="lazy" />
+      <img src="../assets/cases/anamnesis/exp-4.webp" alt="Proposta 4: consultório com parede azul, maca azul e placa iluminada." loading="lazy" />
+    </div>
+    <p class="cz-cap">Propostas geradas com IA e levadas para validação.</p>
+
+    <div class="cz-detail">
+      <div>
+        <h3>A logo dentro da cena</h3>
+        <p>Um ponto que notei na sala antiga: a logo do produto ficava por cima da cena, colada na tela. Propus levá-la para dentro do consultório, como uma placa iluminada na parede. O time achou a solução interessante e criativa.</p>
+      </div>
+      <div class="cz-pair">
+        <figure><img src="../assets/cases/anamnesis/logo-antes.webp" alt="Antes: logo do MedRoom Anamnesis sobreposta à imagem, semitransparente." loading="lazy" /><figcaption>Antes</figcaption></figure>
+        <figure><img src="../assets/cases/anamnesis/logo-depois.webp" alt="Depois: logo do MedRoom Anamnesis em uma placa de acrílico iluminada na parede." loading="lazy" /><figcaption>Depois</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 RESULTADO -->
+  <section class="cz cz-sec" aria-labelledby="s4">
+    <div class="cz-text">
+      <span class="cz-num">04</span>
+      <h2 id="s4">Resultado</h2>
+      <p class="body">A equipe 3D recebeu a referência com estilo, cores e os itens validados pelos médicos. Esta foi a versão escolhida.</p>
+    </div>
+    <figure class="cz-full">
+      <img src="../assets/cases/anamnesis/resultado-consultorio.webp" alt="Consultório final: janela com luz natural, marcenaria de madeira, parede azul, maca azul e placa iluminada do MedRoom Anamnesis." loading="lazy" />
+      <figcaption class="cz-cap">O consultório como fundo, sem o paciente.</figcaption>
+    </figure>
+    <figure class="cz-full">
+      <img src="../assets/cases/anamnesis/resultado-cena.webp" alt="Consultório final com o paciente virtual sentado à mesa e a barra de controles da consulta." loading="lazy" />
+      <figcaption class="cz-cap">O consultório com o paciente virtual, como o estudante vê no sistema.</figcaption>
+    </figure>
+    <div class="cz-items">
+      <h3>Itens validados com os médicos</h3>
+      <ul>
+        <li>Maca de exame com papel descartável</li>
+        <li>Pia com torneira para lavar as mãos</li>
+        <li>Dispenser de papel</li>
+        <li>Coletor amarelo de perfurocortantes</li>
+        <li>Quadros de anatomia</li>
+        <li>Placa iluminada com a logo</li>
+      </ul>
+      <p>O novo cenário ficou mais próximo de um consultório e mais agradável. A janela com luz natural deixou a sala mais iluminada e acolhedora. Os itens ao fundo foram pensados e validados com os médicos, e a logo passou a fazer parte do ambiente. A sala antiga continua no produto, e agora o estudante pode escolher onde atender.</p>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <footer class="cz cz-end">
+    <p>Outros projetos</p>
+    <div class="btns">
+      <a class="btn btn-ghost" href="anamnesis-personagens.html">Próximo case: criação de personagens</a>
+      <a class="btn btn-mint" href="../index.html#contato">Fale comigo</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var ba = document.getElementById('ba');
+    if (!ba) return;
+    var r = ba.querySelector('input[type="range"]');
+    function set() { ba.style.setProperty('--p', r.value + '%'); }
+    r.addEventListener('input', set);
+    set();
+  })();
+</script>
+</body>
+</html>
