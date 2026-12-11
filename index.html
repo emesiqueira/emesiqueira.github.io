@@ -614,7 +614,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     openBtns.forEach(b=>b.addEventListener('click', open));
     modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click', close));
     const printBtn = document.getElementById('cvPrint');
-    if(printBtn) printBtn.addEventListener('click', ()=>{ try{ frame.contentWindow.focus(); frame.contentWindow.print(); }catch(_){ window.open('cv.html?print=1&lang='+(localStorage.getItem('emerson-lang')||'pt'),'_blank'); } });
+    /* baixa o PDF pronto (com texto selecionável), no idioma atual */
+    if(printBtn) printBtn.addEventListener('click', ()=>{ var lg='pt'; try{ lg=localStorage.getItem('emerson-lang')||'pt'; }catch(_){} if(['pt','en','es'].indexOf(lg)<0) lg='pt'; var a=document.createElement('a'); a.href='assets/cv/Curriculo-Emerson-Siqueira-'+lg+'.pdf'; a.download='Curriculo-Emerson-Siqueira.pdf'; document.body.appendChild(a); a.click(); a.remove(); });
     document.addEventListener('keydown', e=>{ if(e.key==='Escape' && modal.classList.contains('open')) close(); });
   })();
 

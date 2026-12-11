@@ -39,7 +39,7 @@ a:hover{color:#155c39}
 .page{display:flex;flex-direction:column;padding:11mm 14mm 8mm;font-family:var(--sans);color:var(--ink-soft);background:#fff}
 .page-body{flex:1;display:flex;flex-direction:column;gap:13pt}
 .page:not(:first-child){margin-top:26px}
-@media print{.page:not(:first-child){margin-top:0}}
+@media print{.page:not(:first-child){margin-top:0}.cv-top{display:none!important}}
 
 /* rótulos: um tamanho só em todo o documento */
 .label{font-family:var(--label);font-size:8pt;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
@@ -120,7 +120,7 @@ p strong{color:var(--ink);font-weight:600}
   <a class="brand" href="index.html">Emerson</a>
   <div class="cv-top-actions">
     <a class="cv-btn cv-btn-ghost" href="index.html">Voltar</a>
-    <button class="cv-btn cv-btn-mint" type="button" onclick="window.print()">Baixar PDF</button>
+    <a class="cv-btn cv-btn-mint" id="cvDownload" href="assets/cv/Curriculo-Emerson-Siqueira-pt.pdf" download="Curriculo-Emerson-Siqueira.pdf">Baixar PDF</a>
   </div>
 </div>
 
@@ -266,6 +266,10 @@ p strong{color:var(--ink);font-weight:600}
 
 <script src="scripts/cv-i18n.js"></script>
 <script src="doc-page.js"></script>
+<script>
+  /* botão Baixar PDF aponta para o PDF com texto no idioma atual */
+  (function(){ var a=document.getElementById('cvDownload'); if(!a) return; var lg=new URLSearchParams(location.search).get('lang'); try{ lg=lg||localStorage.getItem('emerson-lang'); }catch(_){} if(['pt','en','es'].indexOf(lg)<0) lg='pt'; a.href='assets/cv/Curriculo-Emerson-Siqueira-'+lg+'.pdf'; })();
+</script>
 <script>
   (function () {
     const p = new URLSearchParams(location.search);
