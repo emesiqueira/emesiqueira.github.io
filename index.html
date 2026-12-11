@@ -12,16 +12,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Emerson Siqueira" />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://emesiqueira.com/" />
   <meta property="og:title" content="Emerson Siqueira · UX/UI &amp; Product Designer" />
-  <meta property="og:description" content="Desenho experiências que fazem sentido e funcionam de verdade. Da pesquisa à entrega." />
-  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:description" content="Product Designer · UX/UI. Desenho experiências que fazem sentido e funcionam de verdade, da pesquisa à entrega." />
+  <meta property="og:image" content="https://emesiqueira.com/assets/og-image.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Emerson Siqueira, UX/UI e Product Designer" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Emerson Siqueira · UX/UI &amp; Product Designer" />
-  <meta name="twitter:description" content="Desenho experiências que fazem sentido e funcionam de verdade. Da pesquisa à entrega." />
-  <meta name="twitter:image" content="assets/og-image.png" />
+  <meta name="twitter:description" content="Product Designer · UX/UI. Desenho experiências que fazem sentido e funcionam de verdade, da pesquisa à entrega." />
+  <meta name="twitter:image" content="https://emesiqueira.com/assets/og-image.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&display=swap&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700" rel="stylesheet" />
@@ -93,6 +94,43 @@
     .av-d-knob{--px:3px;position:absolute;top:2px;width:24px;height:24px;margin-left:-12px;background:var(--ink);transition:left .25s var(--ease)}
     .av-d-track.drag .av-d-knob{transition:none}
     .av-d-ends{display:flex;justify-content:space-between;margin-top:2px;font-size:10px;color:var(--ink-mute)}
+    /* balão "Me clica :)" — aparece no hover do rosto; no celular fica visível até o 1º toque */
+    /* balão de quadrinho em pixel: cantos em degrau (sombras de 4px) + rabicho em escada apontando pro rosto */
+    .av-bubble{position:absolute;right:4px;top:1%;z-index:4;font-family:var(--pixel);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:var(--cream);color:#1a1820;padding:8px 10px;box-shadow:0 -4px 0 0 var(--cream),0 4px 0 0 var(--cream),-4px 0 0 0 var(--cream),4px 0 0 0 var(--cream);opacity:0;transform:translateY(8px) scale(.9);transform-origin:0 100%;transition:opacity .2s var(--ease),transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+    .av-bubble::after{content:"";position:absolute;left:18px;bottom:-16px;width:18px;height:12px;background:var(--cream);clip-path:polygon(6px 0,18px 0,18px 4px,12px 4px,12px 8px,6px 8px,6px 12px,0 12px,0 8px,3px 8px,3px 4px,6px 4px)}
+    /* desktop: só aparece com o mouse em cima; celular: aparece por ~2,5s após cada toque */
+    .g-portrait-wrap:has(.av-stage:hover) .av-bubble{opacity:1;transform:none}
+    @media (hover:none){.g-portrait-wrap.av-say .av-bubble{opacity:1;transform:none}}
+    .av-bubble{white-space:normal;width:max-content;max-width:min(210px,calc(100vw - 2 * var(--pad) - 8px));line-height:1.55;text-align:center;text-wrap:balance}
+    /* rosto inclina um pouco no hover (no palco, porque o JS já move a cabeça) */
+    .av-stage{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    @media (hover:hover){.av-stage:hover{transform:rotate(-3deg) scale(1.03)}}
+    .av-stage.drag{transform:rotate(-1deg) scale(.98)}
+    @media (hover:none){.g-portrait-wrap:not(.av-clicked) .av-bubble{opacity:1;transform:none}}
+    /* celular: o rosto fica no topo e centralizado, então o balão vai acima dele, centralizado */
+    @media (max-width:860px){.av-bubble{right:auto;left:50%;top:-6%;translate:-50% 0;transform-origin:50% 100%}.av-bubble::after{left:calc(50% - 9px);clip-path:polygon(0 0,18px 0,18px 4px,14px 4px,14px 8px,11px 8px,11px 12px,7px 12px,7px 8px,4px 8px,4px 4px,0 4px)}}
+    @media (prefers-reduced-motion: reduce){.av-bubble{transition:opacity .2s}.av-stage,.av-stage:hover,.av-stage.drag{transform:none;transition:none}}
+    /* 7 marcas: uma linha no desktop, 4+3 no tablet */
+    @media (min-width:1100px){.clients{grid-template-columns:repeat(7,1fr)}}
+    @media (min-width:761px) and (max-width:1099px){.clients{grid-template-columns:repeat(4,1fr)}}
+    /* projetos em lista: card largo com imagem à esquerda; novos cases empilham abaixo */
+    .g-proj-grid.proj-list{grid-template-columns:1fr;gap:22px}
+    .proj-wide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+    /* capa na proporção das telas (16:9): mostra a imagem inteira, sem cortar as laterais */
+    /* opção D: a imagem preenche toda a altura do card, sem sobra */
+    /* a imagem manda: 16:9 inteira, sem cortar o avatar; o texto se ajusta à altura dela */
+    .proj-wide{align-items:center;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+    .proj-wide .proj-thumb{aspect-ratio:16/9;height:auto;min-height:0;background-size:cover;background-position:center;align-self:stretch}
+    .proj-wide .proj-tags{display:none}
+    .proj-wide .proj-facts{margin-top:18px}
+    @media (max-width:1100px){.proj-wide{grid-template-columns:1fr}.proj-wide .proj-thumb{align-self:auto}}
+    .proj-wide .proj-body{padding:clamp(22px,2.4vw,30px)}
+    .proj-wide h3{font-size:clamp(22px,2.4vw,30px);margin:10px 0 12px;text-wrap:balance}
+    .proj-wide p{font-size:14.5px;max-width:42ch;text-wrap:pretty}
+    .proj-wide .proj-tags{margin:18px 0 22px}
+    .proj-kicker{font-family:var(--pixel);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+    @media (max-width:860px){.proj-wide{grid-template-columns:1fr}.proj-wide .proj-thumb{min-height:0;aspect-ratio:16/9}}
+    .proj-wide .proj-body{align-self:center}
     .sticker, .sticker-text, .g-orbit { pointer-events: none; }
     /* cometa vive na sarjeta externa; só aparece quando existe margem de sobra */
     .g-comet { bottom: 14%; left: calc((100vw - var(--max)) / 2 - 64px); }
@@ -159,6 +197,12 @@
       .cv-modal-backdrop, .cv-modal-card { animation: none !important; }
       *, *::before, *::after { scroll-behavior: auto !important; }
     }
+    /* cursor em pixel: seta no geral, mãozinha nos clicáveis, mão verde no clique */
+    html, body { cursor: url("assets/cursor/px-arrow.svg?v=4") 0 0, auto; }
+    html body :is(a, button, label, summary, select, [role="button"], [role="menuitem"], .av-stage, .av-d-track) { cursor: url("assets/cursor/px-hand.svg?v=2") 7 1, pointer; }
+    html body :is(a, button, label, summary, select, [role="button"], [role="menuitem"], .av-stage, .av-d-track):active { cursor: url("assets/cursor/px-hand-press.svg?v=2") 7 1, pointer; }
+    html body :is(input:not([type="checkbox"]):not([type="radio"]), textarea) { cursor: text; }
+    html body button:disabled { cursor: not-allowed; }
   </style>
 <!-- Hotjar Tracking Code for Emerson Siqueira - Portfolio -->
 <script>
@@ -180,7 +224,7 @@
   <a class="brand" href="index.html" aria-label="Emerson Siqueira">Emerson<span class="brand-spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tw" d="M12 0c.7 6.3 5.4 11 11.7 11.7C17.4 12.4 12.7 17.1 12 23.4 11.3 17.1 6.6 12.4 .3 11.7 6.6 11 11.3 6.3 12 0z" fill="var(--coral)"/></svg></span></a>
   <div class="nav-links">
     <a href="#sobre" data-i18n="nav.about">Sobre mim</a>
-    <a href="#projetos" data-i18n="nav.projects" hidden style="display:none">Projetos</a>
+    <a href="#projetos" data-i18n="nav.projects">Projetos</a>
     <a href="#habilidades" data-i18n="nav.skills">Habilidades</a>
     <a href="#contato" data-i18n="nav.contact">Contate-me</a>
   </div>
@@ -239,6 +283,7 @@
           </div>
         </div>
       </div>
+      <span class="av-bubble" aria-hidden="true">Me clica :)</span>
       <div class="av-ctl" id="avMoods" data-style="d" role="group" aria-label="Expressão do avatar">
         <div class="av-a"><button type="button" class="av-arrow px-notch" data-d="-1" aria-label="Anterior">&lt;</button><div class="av-a-name"><span class="av-cur"></span><div class="av-pips"></div></div><button type="button" class="av-arrow px-notch" data-d="1" aria-label="Próxima">&gt;</button></div>
         <div class="av-b"><div class="av-b-lab"></div><div class="av-b-row"></div></div>
@@ -261,11 +306,13 @@
 <section class="wrap" style="padding: clamp(40px,5vw,64px) var(--pad);">
   <p class="clients-label">Marcas com que trabalhei</p>
   <div class="clients" data-rail="dots" data-rail-group="3">
-    <div class="client-logo" style="--h:48px"><img src="assets/business-1.png" alt="PUC Minas" /></div>
+    <div class="client-logo" style="--h:37px"><img src="assets/business-6.png" alt="Ânima Educação" /></div>
     <div class="client-logo" style="--h:44px"><img src="assets/business-5.png" alt="Cervejaria Colorado" /></div>
-    <div class="client-logo" style="--h:48px"><img src="assets/business-4.png" alt="New Holland Agriculture" /></div>
-    <div class="client-logo" style="--h:34px"><img src="assets/business-3.png" alt="IVECO" /></div>
     <div class="client-logo" style="--h:34px"><img src="assets/business-2.png" alt="Corona" /></div>
+    <div class="client-logo" style="--h:34px"><img src="assets/business-3.png" alt="IVECO" /></div>
+    <div class="client-logo" style="--h:30px"><img src="assets/business-7.png" alt="MedRoom" /></div>
+    <div class="client-logo" style="--h:48px"><img src="assets/business-4.png" alt="New Holland Agriculture" /></div>
+    <div class="client-logo" style="--h:48px"><img src="assets/business-1.png" alt="PUC Minas" /></div>
   </div>
 </section>
 
@@ -283,25 +330,57 @@
       </div>
     </div>
     <div class="body">
-      <p data-i18n="about.p1">Minha trajetória começou no <strong>design gráfico</strong>, explorando linguagem visual, composição e narrativa. Ajudando amigos e microempreendedores, o passatempo virou ofício.</p>
-      <p data-i18n="about.p2">Desde 2020 me especializo em <strong>UX/UI e Product Design</strong>, em produtos de educação, instituições públicas, universidades e verticais digitais. Acredito que clareza é a forma mais alta de cuidado com quem usa.</p>
-      <p data-i18n="about.p3">Fora da tela, sou movido por <strong>cinema, games e fantasia</strong>, e isso vaza pro meu trabalho: gosto de interfaces com personalidade, ritmo e um toque de encanto.</p>
+      <p data-i18n="about.p1">Design foi um caminho natural para mim. Desde o ensino médio, percebi que a arte era o jeito que eu encontrava para me comunicar e me expressar. Foi no <strong>design gráfico</strong> que descobri que podia usar isso para ajudar outras pessoas e, com o tempo, isso virou ofício.</p>
+      <p data-i18n="about.p2">Em 2020 comecei a me especializar em <strong>UX/UI e Product Design</strong> e, desde então, desenvolvi produtos para empresas de educação, instituições públicas, universidades e agências. Acredito que clareza é a forma mais alta de cuidado com quem usa nossos produtos.</p>
+      <p data-i18n="about.p3">Fora das telas, gosto de manter a mente ativa e criativa: viajar, conhecer lugares e restaurantes novos, ir ao cinema e jogar com os amigos. Também busco uma vida saudável e equilibrada, em contato com a natureza.</p>
       <a class="btn btn-ghost" href="cv.html" id="openCv" style="margin-top:10px;" data-i18n="about.cv">Ver currículo completo</a>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<!-- oculto até os cases ficarem prontos: remova hidden + style para reativar -->
-<section class="g-projects" id="projetos" hidden style="display:none">
+<section class="g-projects" id="projetos">
   <div class="wrap">
     <div class="sec-head-v2" style="position:relative;">
       <div>
         <span class="eyebrow" data-i18n="proj.eyebrow">Projetos</span>
-        <h2 class="sec-title-v2" style="margin-top:14px;" data-i18n="proj.title">Três cases, do problema à <span class="em-ink">entrega</span></h2>
+        <h2 class="sec-title-v2" style="margin-top:14px;" data-i18n="proj.title">Projetos recentes</h2>
       </div>
     </div>
-    <div class="g-proj-grid m-rail" data-rail="dots">
+    <!-- lista de cases: cada projeto novo entra como mais um <a class="proj-card proj-wide"> aqui -->
+    <div class="g-proj-grid proj-list">
+      <a class="proj-card proj-wide px-notch" href="cases/anamnesis-consultorio.html">
+        <div class="proj-thumb" style="background-image:url('assets/cases/anamnesis/resultado-cena.webp');" role="img" aria-label="Consultório virtual redesenhado do MedRoom Anamnesis, com o paciente virtual à mesa."></div>
+        <div class="proj-body">
+          <span class="proj-kicker">MedRoom Anamnesis</span>
+          <h3 data-i18n="cardA.title">Redesenho do consultório virtual</h3>
+          <p data-i18n="cardA.desc">Novo cenário para as consultas com pacientes virtuais, com propostas feitas com IA e validadas com médicos.</p>
+          <div class="proj-tags"><span class="proj-tag">UX</span><span class="proj-tag">IA</span><span class="proj-tag" data-i18n="cardA.tag3">Direção visual</span></div>
+          <div class="proj-facts">
+            <div class="proj-fact"><span class="k" data-i18n="cardA.k1">Papel</span><span class="v">Product Designer</span></div>
+            <div class="proj-fact"><span class="k" data-i18n="cardA.k2">Escopo</span><span class="v" data-i18n="cardA.v2">Pesquisa, desenvolvimento, teste e entrega</span></div>
+            <div class="proj-fact"><span class="k" data-i18n="cardA.k3">Ano</span><span class="v">2026</span></div>
+          </div>
+          <span class="proj-more"><span data-i18n="cardA.more">Ver case</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="proj-card proj-wide px-notch" href="cases/anamnesis-personagens.html">
+        <div class="proj-thumb" style="background-image:url('assets/cases/personagens/final-corpo.webp');" role="img" aria-label="Tela de criação de personagem do MedRoom Anamnesis, com o paciente virtual no consultório e controles nas laterais."></div>
+        <div class="proj-body">
+          <span class="proj-kicker">MedRoom Anamnesis</span>
+          <h3 data-i18n="cardB.title">Criação de personagens</h3>
+          <p data-i18n="cardB.desc">Área para o time acadêmico criar os próprios pacientes virtuais, com termos validados com um médico.</p>
+          <div class="proj-tags"><span class="proj-tag">UX/UI</span><span class="proj-tag">Design system</span></div>
+          <div class="proj-facts">
+            <div class="proj-fact"><span class="k" data-i18n="cardA.k1">Papel</span><span class="v">Product Designer</span></div>
+            <div class="proj-fact"><span class="k" data-i18n="cardA.k2">Escopo</span><span class="v" data-i18n="cardA.v2">Pesquisa, desenvolvimento, teste e entrega</span></div>
+            <div class="proj-fact"><span class="k" data-i18n="cardA.k3">Ano</span><span class="v">2026</span></div>
+          </div>
+          <span class="proj-more"><span data-i18n="cardA.more">Ver case</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <!-- cases antigos guardados (fora da página até ficarem prontos) -->
+      <template id="proj-guardados">
       <a class="proj-card px-notch" href="cases/stenio.html">
         <div class="proj-thumb" style="background-image:url('assets/stenio/about-shop.webp');"></div>
         <div class="proj-body">
@@ -342,6 +421,7 @@
           <span class="proj-more">Ver case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
         </div>
       </a>
+      </template>
     </div>
   </div>
 </section>
@@ -363,8 +443,8 @@
         <ul class="skill-list">
           <li data-i18n="tree.b1n1"><b>Entrevistas e testes de usabilidade</b>Roteiro, condução e síntese</li>
           <li data-i18n="tree.b1n2"><b>Auditoria heurística</b>Nielsen, acessibilidade e consistência</li>
-          <li data-i18n="tree.b1n3"><b>Personas e jornadas</b>Construídas a partir de campo</li>
-          <li data-i18n="tree.b1n4"><b>Quantitativa e qualitativa</b>Teste A/B, funil e métricas</li>
+          <li data-i18n="tree.b1n3"><b>Arquitetura da informação</b>Jornadas, fluxos de navegação e personas</li>
+          <li data-i18n="tree.b1n4"><b>Quantitativa e qualitativa</b>Teste A/B e métricas</li>
         </ul>
       </div>
       <div class="skill-col">
@@ -380,7 +460,7 @@
         <h3 data-i18n="tree.b3">Entrega</h3>
         <ul class="skill-list">
           <li data-i18n="tree.b3n1"><b>Figma e FigJam</b>Miro para colaboração</li>
-          <li data-i18n="tree.b3n2"><b>Front-end</b>HTML, CSS e JavaScript, do zero ao ar com apoio de IA</li>
+          <li data-i18n="tree.b3n2"><b>Front-end</b>HTML, CSS e JavaScript, do zero ao ar com apoio de Claude e ChatGPT</li>
           <li data-i18n="tree.b3n3"><b>Agile / Scrum</b>Rituais e trabalho junto do time</li>
           <li data-i18n="tree.b3n4"><b>Motion e 3D</b>Animação de interface e modelagem</li>
         </ul>
@@ -463,7 +543,7 @@
 </div>
 
 <script defer src="scripts/immersive.js?v=2"></script>
-<script src="scripts/i18n.js?v=3"></script>
+<script src="scripts/i18n.js?v=13"></script>
 <script src="scripts/typerot.js?v=2"></script>
 <script src="scripts/rails.js?v=1"></script>
 <script>
@@ -473,25 +553,32 @@
   var imgs=head.querySelectorAll('img'),order=[].map.call(imgs,function(i){return i.dataset.mood});
   function setMood(m){imgs.forEach(function(i){i.classList.toggle('on',i.dataset.mood===m);if(i.dataset.mood===m){var u='url('+i.getAttribute('src')+')';sheen.style.webkitMaskImage=u;sheen.style.maskImage=u;}});if(window.__avSync)__avSync(m);}
   (function(){
-    var M=[['bravo','Bravo','c'],['serio','Sério','b'],['debochado','Debochado','e'],['sorriso','Sorriso','a'],['apaixonado','Apaixonado','d']],N=M.length,keys=M.map(function(x){return x[0]}),idx=3;
+    var M=[['bravo','Bravo','c'],['serio','Sério','b'],['debochado','Confiante','e'],['sorriso','Sorriso','a'],['apaixonado','Apaixonado','d']],N=M.length,keys=M.map(function(x){return x[0]}),idx=3;
     var curs=moods.querySelectorAll('.av-cur'),pips=moods.querySelector('.av-pips'),row=moods.querySelector('.av-b-row'),lab=moods.querySelector('.av-b-lab'),tr=moods.querySelector('.av-d-track'),kn=moods.querySelector('.av-d-knob'),fill=moods.querySelector('.av-d-fill');
     M.forEach(function(m,j){pips.appendChild(document.createElement('i'));var b=document.createElement('button');b.type='button';b.className='av-slot px-notch';b.setAttribute('aria-label',m[1]);b.innerHTML='<img src="assets/avatar/'+m[2]+'.png" alt="">';b.onclick=function(){go(j)};b.onmouseenter=function(){lab.textContent=m[1]};b.onmouseleave=function(){lab.textContent=M[idx][1]};row.appendChild(b);if(j&&j<N-1){var s=document.createElement('div');s.className='av-d-stop';s.style.left=(j/(N-1)*100)+'%';tr.insertBefore(s,kn)}});
     function pos(p){kn.style.left=p*100+'%';fill.style.width=p*100+'%'}
     function go(j){setMood(keys[(j+N)%N])}
     window.__avNext=function(){go(idx+1)};
-    window.__avSync=function(m){idx=keys.indexOf(m);curs.forEach(function(c){c.textContent=M[idx][1]});lab.textContent=M[idx][1];pips.querySelectorAll('i').forEach(function(p,j){p.classList.toggle('on',j===idx)});row.querySelectorAll('.av-slot').forEach(function(s,j){s.classList.toggle('on',j===idx)});if(!tr.classList.contains('drag'))pos(idx/(N-1))};
+    var SAY={bravo:'O Figma fechou sem salvar meus designs',serio:'Conferindo contraste e outros critérios de acessibilidade',debochado:'Já sei como resolver isso',sorriso:'As métricas evoluíram',apaixonado:'Cliente aprovou de primeira'},bub=document.querySelector('.av-bubble'),bw=bub&&bub.parentNode,sayT=null;
+    /* a caixa abraça a linha mais longa: sem sobra lateral quando o texto quebra */
+    function fitBub(){if(!bub)return;bub.style.width='';var r=document.createRange();r.selectNodeContents(bub);var w=0;[].forEach.call(r.getClientRects(),function(x){w=Math.max(w,x.width)});var b=bub.getBoundingClientRect(),k=b.width?bub.offsetWidth/b.width:1,cs=getComputedStyle(bub);bub.style.width=Math.ceil(w*k+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2)+'px'}
+    addEventListener('resize',fitBub);
+    window.__avSay=function(m,flash){if(!bub||!bw.classList.contains('av-clicked'))return;bub.textContent=SAY[m]||'';fitBub();if(flash){bw.classList.add('av-say');clearTimeout(sayT);sayT=setTimeout(function(){bw.classList.remove('av-say')},2600)}};
+    window.__avSync=function(m){idx=keys.indexOf(m);window.__avSay(m,true);curs.forEach(function(c){c.textContent=M[idx][1]});lab.textContent=M[idx][1];pips.querySelectorAll('i').forEach(function(p,j){p.classList.toggle('on',j===idx)});row.querySelectorAll('.av-slot').forEach(function(s,j){s.classList.toggle('on',j===idx)});if(!tr.classList.contains('drag'))pos(idx/(N-1))};
     moods.querySelectorAll('.av-arrow').forEach(function(b){b.onclick=function(){go(idx+ +b.dataset.d)}});
     function mv(e){var r=tr.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));pos(p);var n=Math.round(p*(N-1));if(n!==idx)go(n)}
     tr.onpointerdown=function(e){tr.classList.add('drag');tr.setPointerCapture(e.pointerId);mv(e)};tr.onpointermove=function(e){if(tr.classList.contains('drag'))mv(e)};tr.onpointerup=tr.onpointercancel=function(){tr.classList.remove('drag');pos(idx/(N-1))};
     moods.dataset.style='d';
   })();
   setMood('sorriso');
+  /* dica de clique: some depois do 1º clique e só volta se a pessoa ficar 7 dias sem clicar */
+  try{var cl=+localStorage.getItem('em-av-clicked')||0;if(cl&&Date.now()-cl<7*864e5){var pw=stage.closest('.g-portrait-wrap');if(pw)pw.classList.add('av-clicked');if(window.__avSay)__avSay('sorriso',false);}}catch(_){}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ry=0,rx=0,vy=0,vx=0,ty=0,tx=0,drag=null,moved=false;
   document.addEventListener('pointermove',function(e){if(drag)return;var r=stage.getBoundingClientRect();var cx=r.left+r.width/2,cy=r.top+r.height/2;ty=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth/2)))*9;tx=Math.max(-1,Math.min(1,(e.clientY-cy)/(innerHeight/2)))*-6;});
   stage.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,ry:ry,rx:rx};moved=false;stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
   stage.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;ty=0;tx=0;});
-  function end(e){if(!drag)return;drag=null;stage.classList.remove('drag');ty=0;tx=0;if(!moved&&e.type==='pointerup'){if(window.__avNext)window.__avNext();else{var cur=head.querySelector('img.on').dataset.mood;setMood(order[(order.indexOf(cur)+1)%order.length]);}}}
+  function end(e){if(!drag)return;drag=null;stage.classList.remove('drag');ty=0;tx=0;if(!moved&&e.type==='pointerup'){var w=stage.closest('.g-portrait-wrap');if(w)w.classList.add('av-clicked');try{localStorage.setItem('em-av-clicked',String(Date.now()))}catch(_){}if(window.__avNext)window.__avNext();else{var cur=head.querySelector('img.on').dataset.mood;setMood(order[(order.indexOf(cur)+1)%order.length]);}}}
   stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
   if(reduce){head.style.transform='translate(-50%,-50%)';return;}
   (function tick(t){var k=.04,d=.86;vy=(vy+(ty-ry)*k)*d;vx=(vx+(tx-rx)*k)*d;ry+=vy;rx+=vx;var bob=Math.sin((t||0)/1400)*4;
