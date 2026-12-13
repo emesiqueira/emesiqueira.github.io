@@ -96,6 +96,16 @@ p strong{color:var(--ink);font-weight:600}
 /* rodapé: só a paginação */
 .page-foot{display:flex;justify-content:flex-end;padding-top:6pt;margin-top:8pt;border-top:1px solid var(--line-soft)}
 .page-foot span{font-family:var(--label);font-size:8pt;font-weight:700;letter-spacing:.13em;color:var(--ink-mute)}
+
+/* ATS: cabeçalho em uma coluna, datas sem espaçamento entre letras */
+.cv-head{display:block;padding-bottom:10pt;border-bottom:1px solid var(--line)}
+.cv-name{margin:0 0 4pt}
+.cv-title{font-family:var(--display);font-size:11.5pt;font-weight:600;color:var(--accent);margin-bottom:5pt}
+.cv-contact{font-size:9.4pt;line-height:1.6;text-align:left;color:var(--ink-soft)}
+.entry-when{font-family:var(--label);font-size:8.6pt;font-weight:600;letter-spacing:0;color:var(--ink-mute);white-space:nowrap}
+.skills{display:flex;flex-direction:column;gap:5pt}
+.page-foot span{letter-spacing:0}
+.langs-line strong{color:var(--ink)}
 </style>
 
 <!-- Hotjar Tracking Code for Emerson Siqueira - GitHub Portfolio -->
@@ -126,138 +136,123 @@ p strong{color:var(--ink);font-weight:600}
 
 <doc-page size="a4">
 
-  <!-- ─────────── PÁGINA 1 — perfil e experiência ─────────── -->
   <section class="page" id="p1">
     <div class="page-body">
       <header class="cv-head">
-        <div>
-          <span class="eyebrow label">Currículo · 2026</span>
-          <h1 class="cv-name">Emerson Siqueira</h1>
-          <p class="cv-role">Product Designer há 6 anos, em educação, saúde e produtos digitais.</p>
-        </div>
-        <address class="cv-contact">
-          <strong>Belo Horizonte, MG</strong><br />
-          <a href="mailto:emersonsiqueira@live.com">emersonsiqueira@live.com</a><br />
-          <a href="https://linkedin.com/in/emesiqueira" target="_blank" rel="noopener">linkedin.com/in/emesiqueira</a><br />
-          <a href="https://linktr.ee/emesiqueira" target="_blank" rel="noopener">linktr.ee/emesiqueira</a>
-        </address>
+        <h1 class="cv-name">Emerson Siqueira</h1>
+        <p class="cv-title">Product Designer | UX/UI Designer</p>
+        <div class="cv-contact"><span class="cv-loc">Belo Horizonte, MG</span> · <a href="mailto:emersonsiqueira@live.com">emersonsiqueira@live.com</a> · +55 31 98619-5567</div>
+        <p class="cv-contact">LinkedIn: <a href="https://linkedin.com/in/emesiqueira" target="_blank" rel="noopener">linkedin.com/in/emesiqueira</a> · Portfólio: <a href="https://linktr.ee/emesiqueira" target="_blank" rel="noopener">linktr.ee/emesiqueira</a></p>
       </header>
 
       <section class="sec">
-        <div class="sec-head"><span class="sec-num">01</span><h2>Resumo</h2></div>
-        <p>Sou Product Designer e trabalho com UX/UI há 6 anos, em projetos de educação, saúde, governo e publicidade. Hoje estou na <strong>MedRoom</strong>, uma edtech que usa realidade virtual no ensino de anatomia.</p>
-        <p>Participo de todas as etapas do projeto: pesquisa, desenvolvimento, teste e entrega. Faço fluxos, wireframes e protótipos no Figma, com atenção à acessibilidade (WCAG). Uso IA generativa para criar e comparar variações de telas e cenários antes do desenvolvimento.</p>
+        <div class="sec-head"><h2>Resumo profissional</h2></div>
+        <p>Product Designer com 6 anos de experiência em UX/UI para produtos digitais de educação, saúde, governo e publicidade. Atuo no ciclo de desenvolvimento de produtos, da pesquisa e do levantamento de requisitos à prototipação, validação e acompanhamento da implementação. Tenho experiência com plataformas B2B e B2C, dashboards, indicadores de produto, design systems e acessibilidade (WCAG). Uso IA generativa para explorar alternativas visuais e acelerar a ideação.</p>
       </section>
-
       <section class="sec">
-        <div class="sec-head"><span class="sec-num">02</span><h2>Experiência</h2></div>
+        <div class="sec-head"><h2>Experiência profissional</h2></div>
         <div class="stack">
           <div class="entry">
-            <div class="entry-row"><h3>Designer de Produto</h3><span class="entry-when label">Jul 2022 — Presente</span></div>
-            <div class="entry-where">MedRoom · Edtech de saúde (realidade virtual)</div>
-            <p>Cuido da estratégia e da evolução da experiência do usuário nas plataformas da empresa, juntando pesquisa, análise de usabilidade e UX/UI para resolver pontos de atrito.</p>
+            <div class="entry-row"><h3>Designer de Produto</h3><span class="entry-when">Jul 2022 – Atual</span></div>
+            <div class="entry-where">MedRoom · Edtech de saúde e realidade virtual</div>
             <ul class="bullets">
-              <li>Reestruturei o processo de feedback do produto: as respostas passaram de cerca de 20 por ano para mais de 20 por mês, <strong>mais de 12 vezes mais</strong>.</li>
-              <li>Defini as métricas e os critérios de um dashboard de feedback, que ajuda o time a enxergar problemas de usabilidade e decidir o que priorizar.</li>
-              <li>Faço testes de usabilidade e análises heurísticas para encontrar falhas, priorizar correções e validar soluções.</li>
-              <li>Uso IA generativa para criar e comparar variações antes do desenvolvimento. No consultório virtual, explorei propostas de cena e validei os itens com médicos antes de passar para a equipe 3D. Na criação de personagens, gerei variações de interface até chegar à versão final.</li>
-              <li>Desenho wireframes, protótipos e interfaces responsivas para desktop, tablet e mobile.</li>
+              <li>Lidero a evolução da experiência de produtos digitais, conectando pesquisa, usuários, objetivos de negócio e decisões de UX/UI.</li>
+              <li>No MedRoom Histology, criei uma área de feedback na plataforma para entender a percepção dos usuários: as respostas passaram de cerca de 20 por ano para mais de 20 por mês, <strong>mais de 12 vezes mais</strong>.</li>
+              <li>Levantei as necessidades com gestores e participei da concepção de um dashboard executivo, transformando as demandas em indicadores de uso, comerciais e institucionais.</li>
+              <li>Participei da centralização do acesso aos produtos da MedRoom, projetando fluxos de autenticação e acesso para uma experiência integrada. Desenhei a jornada de compra B2C, incluindo apresentação do produto, checkout, pagamento e confirmação, para viabilizar a compra individual.</li>
+              <li>Participei da evolução da identidade visual dos produtos: pesquisei referências, explorei alternativas com IA generativa e refinei as soluções no Figma. Elaborei o guia de estilos, variáveis e componentes para padronizar as interfaces.</li>
+              <li>Faço testes de usabilidade e análises heurísticas, e desenho wireframes, protótipos e interfaces responsivas para desktop, tablet e mobile.</li>
             </ul>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Designer de Interface</h3><span class="entry-when label">Mai 2021 — Jul 2022</span></div>
+            <div class="entry-row"><h3>Designer de Interface</h3><span class="entry-when">Mai 2021 – Jul 2022</span></div>
             <div class="entry-where">Uaify · Agência de performance e lançamentos</div>
-            <p>Criei interfaces para marcas do agronegócio, como Case IH, New Holland e Iveco, com foco em conversão e em manter a consistência entre os canais.</p>
             <ul class="bullets">
-              <li>Entreguei interfaces de baixa e alta fidelidade para lançamentos e campanhas.</li>
+              <li>Desenvolvi landing pages e interfaces para campanhas digitais de marcas como Case IH, New Holland e Iveco.</li>
               <li>Validei protótipos com usuários e revisei as entregas antes da publicação.</li>
-              <li>Trabalhei junto com desenvolvedores em times ágeis (Scrum), usando design systems do Google e do Bootstrap para padronizar e acelerar as entregas.</li>
+              <li>Trabalhei com desenvolvedores em times ágeis (Scrum), usando os design systems do Google e do Bootstrap para padronizar e acelerar as entregas.</li>
             </ul>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Extensionista UX/UI Designer</h3><span class="entry-when label">Jan 2021 — Dez 2021</span></div>
-            <div class="entry-where">PUC Minas · Software de gestão hospitalar</div>
-            <p>Participei do projeto da coleta de requisitos até a implementação, desenhando interfaces em Scrum e validando os fluxos com a equipe, com foco em reduzir erros em rotinas críticas.</p>
+            <div class="entry-row"><h3>Extensionista UX/UI Designer</h3><span class="entry-when">Jan 2021 – Dez 2021</span></div>
+            <div class="entry-where">PUC Minas · Projeto de software para gestão hospitalar</div>
+            <ul class="bullets">
+              <li>Conduzi reuniões com usuários e coordenação para identificar problemas, levantar requisitos e entender as necessidades do sistema HepAgenda.</li>
+              <li>Criei a identidade visual do sistema, incluindo o logotipo, a paleta de cores e os elementos gráficos.</li>
+              <li>Reestruturei os fluxos de cadastro e acompanhamento de agendas para simplificar tarefas e organizar melhor as informações.</li>
+              <li>Desenvolvi wireframes e protótipos no Figma, apresentei as propostas aos usuários e incorporei os feedbacks.</li>
+              <li>Trabalhei com os desenvolvedores para avaliar limitações técnicas, ajustar soluções e acompanhar a implementação.</li>
+            </ul>
           </div>
-                </div>
+        </div>
       </section>
-
     </div>
     <div class="page-foot"><span>1 / 2</span></div>
   </section>
 
-  <!-- ─────────── PÁGINA 2 — formação, ferramentas e idiomas ─────────── -->
   <section class="page" id="p2">
     <div class="page-body">
       <section class="sec">
-        <div class="sec-head"><span class="sec-num">02</span><h2>Experiência · continuação</h2></div>
         <div class="stack">
           <div class="entry">
-            <div class="entry-row"><h3>Bolsista UX/UI Designer</h3><span class="entry-when label">Out 2019 — Dez 2020</span></div>
-            <div class="entry-where">Fapemig · Fundação de pesquisa · Governo de MG</div>
-            <p>Desenhei interfaces de baixa e alta fidelidade para a gestão de projetos de iniciação científica, avaliando a usabilidade e propondo melhorias.</p>
+            <div class="entry-row"><h3>Bolsista UX/UI Designer</h3><span class="entry-when">Out 2019 – Dez 2020</span></div>
+            <div class="entry-where">Fapemig · Fundação de pesquisa · Governo de Minas Gerais</div>
+            <ul class="bullets">
+              <li>Atuei como único designer na concepção de um sistema para gestão de editais e projetos de pesquisa científica.</li>
+              <li>Participei, com a equipe, do levantamento de requisitos, da definição de funcionalidades e da estruturação dos fluxos de navegação.</li>
+              <li>Desenvolvi wireframes, interfaces e protótipos para consulta de editais, inscrição, submissão e acompanhamento de projetos.</li>
+              <li>Avaliei usabilidade e acessibilidade, incluindo contraste e legibilidade.</li>
+            </ul>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Designer e Fotógrafo</h3><span class="entry-when label">Abr 2018 — Out 2019</span></div>
+            <div class="entry-row"><h3>Designer Gráfico e Fotógrafo</h3><span class="entry-when">Abr 2018 – Out 2019</span></div>
             <div class="entry-where">Rede Sagrado · Educação</div>
-            <p>Identidade visual, materiais gráficos e fotografia institucional para uma rede de ensino, do briefing à entrega final.</p>
+            <ul class="bullets">
+              <li>Desenvolvi materiais gráficos para comunicação interna, campanhas e eventos, aplicando a identidade visual da instituição.</li>
+              <li>Fotografei alunos, professores, ambientes, atividades pedagógicas e eventos.</li>
+              <li>Tratei e editei as imagens no Adobe Photoshop e no Lightroom.</li>
+            </ul>
           </div>
         </div>
       </section>
       <section class="sec">
-        <div class="sec-head"><span class="sec-num">03</span><h2>Formação</h2></div>
+        <div class="sec-head"><h2>Formação acadêmica</h2></div>
         <div class="stack">
           <div class="entry">
-            <div class="entry-row"><h3>Pós-graduação · Gestão de Projetos de TI e Metodologias Ágeis</h3><span class="entry-when label">Em curso · desde 2026</span></div>
+            <div class="entry-row"><h3>Pós-graduação · Gestão de Projetos de TI e Metodologias Ágeis</h3><span class="entry-when">Em curso · desde 2026</span></div>
             <div class="entry-where">Centro Universitário Una</div>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Pós-graduação · IHC e UX</h3><span class="entry-when label">Concluída · 2026</span></div>
+            <div class="entry-row"><h3>Pós-graduação · IHC e UX</h3><span class="entry-when">Concluída · 2026</span></div>
             <div class="entry-where">PUC-Rio</div>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Bacharelado em Design</h3><span class="entry-when label">2023 — 2025</span></div>
+            <div class="entry-row"><h3>Bacharelado em Design</h3><span class="entry-when">2023 – 2025</span></div>
             <div class="entry-where">Centro Universitário Una</div>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Intercâmbio · Inglês</h3><span class="entry-when label">2024</span></div>
+            <div class="entry-row"><h3>Intercâmbio · Inglês</h3><span class="entry-when">2024</span></div>
             <div class="entry-where">ILSC Education Group · Toronto, Canadá</div>
           </div>
           <div class="entry">
-            <div class="entry-row"><h3>Técnico em Artes Visuais</h3><span class="entry-when label">2018</span></div>
+            <div class="entry-row"><h3>Técnico em Artes Visuais</h3><span class="entry-when">2018</span></div>
             <div class="entry-where">Casa dos Quadrinhos</div>
           </div>
         </div>
       </section>
-
       <section class="sec">
-        <div class="sec-head"><span class="sec-num">04</span><h2>Ferramentas &amp; métodos</h2></div>
-        <div class="grid-2">
-          <div class="skill">
-            <h4 class="label">Ferramentas</h4>
-            <ul class="list"><li>Figma e FigJam</li><li>Miro</li><li>Claude e ChatGPT</li><li>Notion e Monday</li></ul>
-          </div>
-          <div class="skill">
-            <h4 class="label">Experiência do usuário</h4>
-            <ul class="list"><li>Pesquisas com usuários</li><li>Testes de usabilidade</li><li>Heurísticas de Nielsen</li><li>Arquitetura da informação</li><li>Fluxos de navegação</li></ul>
-          </div>
-          <div class="skill">
-            <h4 class="label">Dados</h4>
-            <ul class="list"><li>Pesquisa qualitativa</li><li>Pesquisa quantitativa</li><li>Testes A/B</li><li>Personas</li></ul>
-          </div>
-          <div class="skill">
-            <h4 class="label">Avaliação e qualidade</h4>
-            <ul class="list"><li>Identificação de erros</li><li>Métricas de avaliação</li><li>Revisão de consistência</li><li>Acessibilidade (WCAG 2.2)</li></ul>
-          </div>
+        <div class="sec-head"><h2>Competências</h2></div>
+        <div class="skills">
+          <p><strong>Ferramentas:</strong> Figma, FigJam, Miro, Claude, ChatGPT, Notion, Monday, Adobe Photoshop, Lightroom</p>
+          <p><strong>UX e pesquisa:</strong> pesquisa com usuários, testes de usabilidade, heurísticas de Nielsen, arquitetura da informação, fluxos de navegação, jornadas do usuário, personas</p>
+          <p><strong>Design:</strong> design systems, guia de estilos, componentes, wireframes, protótipos de alta fidelidade, design responsivo, acessibilidade (WCAG 2.2)</p>
+          <p><strong>Produto e dados:</strong> dashboards, indicadores de produto, testes A/B, pesquisa qualitativa e quantitativa</p>
+          <p><strong>Métodos:</strong> Scrum e metodologias ágeis</p>
         </div>
       </section>
       <section class="sec">
-        <div class="sec-head"><span class="sec-num">05</span><h2>Idiomas</h2></div>
-        <div class="langs">
-          <div class="lang"><strong>Português</strong><span class="label">Nativo</span></div>
-          <div class="lang"><strong>Inglês</strong><span class="label">Profissional · B2</span></div>
-          <div class="lang"><strong>Espanhol</strong><span class="label">Básico</span></div>
-        </div>
+        <div class="sec-head"><h2>Idiomas</h2></div>
+        <p class="langs-line"><strong>Português:</strong> nativo · <strong>Inglês:</strong> profissional (B2) · <strong>Espanhol:</strong> básico</p>
       </section>
     </div>
     <div class="page-foot"><span>2 / 2</span></div>
