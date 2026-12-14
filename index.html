@@ -183,7 +183,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sfx-btn[aria-pressed="true"]{color:var(--ink)!important;border-color:var(--line)!important}
     /* nav some ao rolar (mobile) + botão flutuante de voltar ao topo */
     .nav{transition:transform .8s cubic-bezier(.22,.61,.36,1),opacity .8s cubic-bezier(.22,.61,.36,1),background .3s}
-    .to-top{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;display:grid;place-items:center;background:var(--bg-3);color:var(--ink);border:1px solid var(--line);cursor:pointer;--px:4px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    .to-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;display:grid;place-items:center;background:var(--bg-3);color:var(--ink);border:1px solid var(--line);cursor:pointer;--px:4px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
     .to-top svg{width:18px;height:18px}
     .to-top.show{opacity:1;transform:none;pointer-events:auto}
     .to-top:hover{background:var(--mint);color:var(--bg)}
@@ -212,6 +212,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     html body :is(input:not([type="checkbox"]):not([type="radio"]), textarea) { cursor: text; }
     html body button:disabled { cursor: not-allowed; }
   
+/* rodapé: avatar animado ao lado do nome */
+.foot-v2{padding-top:72px;padding-bottom:32px}
+.foot-v2 .foot-v2-row{flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:24px}
+.foot-id{display:flex;flex-direction:row;align-items:center;gap:16px}
+.foot-avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none;background:#f2dac3;box-shadow:0 0 0 1px var(--line),0 0 0 5px color-mix(in srgb,var(--line) 35%,transparent)}
+.foot-v2 .name{font-size:24px;letter-spacing:-0.01em;line-height:1.2}
+.foot-txt .role{margin-top:6px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink-mute)}
+.foot-v2 .foot-right{flex-direction:row;align-items:center;justify-content:flex-end;gap:0;flex-wrap:wrap;row-gap:10px}
+.foot-v2 .socials{margin-top:0;gap:2px}
+.foot-v2 .social{width:32px;height:32px;border:0;color:var(--ink-mute)}
+.foot-v2 .social:hover{color:var(--ink)}
+.foot-v2 .social svg{width:15px;height:15px}
+.foot-v2 .social svg[viewBox^="0.5 94"]{width:19px;height:19px}
+.foot-v2 .mail-copy{font-size:13px;height:20px;padding:0 0 0 18px;margin-left:14px;gap:8px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink-soft)}
+.foot-v2 .mail-copy:hover{background:transparent;color:var(--ink)}
+.foot-v2 .mail-copy .mail-text{font-size:13px}
+.foot-v2 .mail-copy .ico-copy,.foot-v2 .mail-copy .ico-check{display:none!important}
+.foot-v2 .mail-copy .mail-ico-act{position:static;width:0;margin-left:-8px}
+.foot-v2 .mail-tip{left:calc(50% + 9px)}
+@media (max-width:420px){.foot-v2 .mail-tip{left:50%;bottom:auto;top:calc(100% + 8px)}.foot-v2 .socials{margin-left:-9px}}
+.foot-v2 .mail-copy svg{width:14px;height:14px}
+.foot-v2 .copy{text-align:center;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;letter-spacing:.04em}
+.foot-v2 .copy{text-wrap:balance}
+@media (max-width:380px){.nav-right{gap:6px}.nav-right .btn{padding:7px 10px;font-size:12px}.lang-btn{padding-left:8px;padding-right:8px;gap:4px}}
+/* celular: faixa que rola menor, no tamanho do resto do texto */
+@media (max-width:760px){.marquee-track{gap:28px;padding:14px 20px}.marquee-item{font-size:11.5px;letter-spacing:.14em;gap:28px}}
+/* rodapé: e-mail vira ícone (mailto) junto das redes */
+.foot-v2 .mail-copy{display:none}
+.foot-v2 .social[href^="mailto:"] svg{width:17px;height:17px}
+@media (min-width:761px){.foot-v2 .socials{margin-right:-9px}}
+@media (max-width:760px){.foot-v2 .foot-v2-row{flex-direction:column;align-items:flex-start}.foot-v2 .foot-right{justify-content:flex-start}.foot-v2 .copy{text-align:left}}
+@media (max-width:420px){.foot-v2 .foot-right{flex-direction:column;align-items:flex-start;row-gap:8px}.foot-v2 .mail-copy{border-left:0;margin-left:0;padding-left:0}.foot-v2{padding-bottom:88px}}
 /* botão do menu: nunca quebra linha */
 .nav-links a{white-space:nowrap}
 @media (max-width:1000px){.nav-links{gap:16px}.nav-links a{font-size:13px}}
@@ -306,7 +338,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="av-ctl" id="avMoods" data-style="d" role="group" aria-label="Expressão do avatar">
         <div class="av-a"><button type="button" class="av-arrow px-notch" data-d="-1" aria-label="Anterior">&lt;</button><div class="av-a-name"><span class="av-cur"></span><div class="av-pips"></div></div><button type="button" class="av-arrow px-notch" data-d="1" aria-label="Próxima">&gt;</button></div>
         <div class="av-b"><div class="av-b-lab"></div><div class="av-b-row"></div></div>
-        <div class="av-d"><div class="av-d-top"><span>Humor</span><b class="av-cur"></b></div><div class="av-d-track"><div class="av-d-rail"></div><div class="av-d-fill"></div><div class="av-d-knob px-notch"></div></div><div class="av-d-ends"><span>Bravo</span><span>Apaixonado</span></div></div>
+        <div class="av-d"><div class="av-d-top"><span data-i18n="av.mood">Humor</span><b class="av-cur"></b></div><div class="av-d-track"><div class="av-d-rail"></div><div class="av-d-fill"></div><div class="av-d-knob px-notch"></div></div><div class="av-d-ends"><span data-i18n="av.end1">Bravo</span><span data-i18n="av.end2">Apaixonado</span></div></div>
       </div>
     </div>
   </div>
@@ -516,21 +548,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="wrap">
     <div class="foot-v2-row">
       <div>
-        <div class="name"><span class="brand-emk">Emerson</span> Siqueira</div>
-        <div class="role" data-i18n="foot.role">UX/UI Designer · Product Designer</div>
-        <div class="socials">
-          <a class="social" href="https://www.linkedin.com/in/emesiqueira" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.852 3.37-1.852 3.601 0 4.267 2.37 4.267 5.455v6.288zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a class="social" href="https://github.com/emesiqueira" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </a>
-          <a class="social" href="https://www.behance.net/emesiqueira" target="_blank" rel="noopener" aria-label="Behance">
-            <svg viewBox="0.5 94.187 511 323.626" fill="currentColor" aria-hidden="true"><path d="M206.729 238.87s48.358-3.59 48.358-60.297c0-56.711-39.563-84.387-89.678-84.387H.5v316.909h164.909s100.671 3.18 100.671-93.537c0 .001 4.389-78.688-59.351-78.688zm-53.19-88.357h11.87s22.416 0 22.416 32.973c0 32.969-13.183 37.749-28.136 37.749H73.161v-70.722h80.378zm7.21 204.257H73.161v-84.69h92.248s33.41-.438 33.41 43.522c0 37.068-24.954 40.888-38.07 41.168zm239.593-179.953c-121.873 0-121.765 121.766-121.765 121.766s-8.362 121.141 121.765 121.141c0 0 108.438 6.195 108.438-84.271h-55.768s1.86 34.068-50.81 34.068c0 0-55.777 3.738-55.777-55.135H510.64c0-.001 17.968-137.569-110.298-137.569zm-54.53 95.263s6.81-48.846 55.769-48.846c48.949 0 48.336 48.846 48.336 48.846H345.812zm117.096-118.199H332.159v-39.025h130.749v39.025z"/></svg>
-          </a>
+        <div class="foot-id">
+          <img class="foot-avatar" src="assets/avatar/rodape.webp?v=2" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="foot-txt">
+            <div class="name"><span class="brand-emk">Emerson</span> Siqueira</div>
+            <div class="role" data-i18n="foot.role">UX/UI Designer · Product Designer</div>
+          </div>
         </div>
       </div>
       <div class="foot-right">
+          <div class="socials">
+            <a class="social" href="https://www.linkedin.com/in/emesiqueira" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.852 3.37-1.852 3.601 0 4.267 2.37 4.267 5.455v6.288zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a class="social" href="https://github.com/emesiqueira" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a class="social" href="https://www.behance.net/emesiqueira" target="_blank" rel="noopener" aria-label="Behance">
+              <svg viewBox="0.5 94.187 511 323.626" fill="currentColor" aria-hidden="true"><path d="M206.729 238.87s48.358-3.59 48.358-60.297c0-56.711-39.563-84.387-89.678-84.387H.5v316.909h164.909s100.671 3.18 100.671-93.537c0 .001 4.389-78.688-59.351-78.688zm-53.19-88.357h11.87s22.416 0 22.416 32.973c0 32.969-13.183 37.749-28.136 37.749H73.161v-70.722h80.378zm7.21 204.257H73.161v-84.69h92.248s33.41-.438 33.41 43.522c0 37.068-24.954 40.888-38.07 41.168zm239.593-179.953c-121.873 0-121.765 121.766-121.765 121.766s-8.362 121.141 121.765 121.141c0 0 108.438 6.195 108.438-84.271h-55.768s1.86 34.068-50.81 34.068c0 0-55.777 3.738-55.777-55.135H510.64c0-.001 17.968-137.569-110.298-137.569zm-54.53 95.263s6.81-48.846 55.769-48.846c48.949 0 48.336 48.846 48.336 48.846H345.812zm117.096-118.199H332.159v-39.025h130.749v39.025z"/></svg>
+            </a>
+            <a class="social" href="mailto:emersonsiqueira@live.com" aria-label="E-mail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            </a>
+          </div>
         <button class="mail-copy" id="mailCopy" type="button" data-mail="emersonsiqueira@live.com" aria-label="Copiar e-mail: emersonsiqueira@live.com">
           <svg class="mail-ico-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></svg>
           <span class="mail-text">emersonsiqueira@live.com</span>
@@ -562,7 +602,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <script defer src="scripts/immersive.js?v=2"></script>
-<script src="scripts/i18n.js?v=15"></script>
+<script src="scripts/i18n.js?v=17"></script>
 <script src="scripts/typerot.js?v=2"></script>
 <script src="scripts/rails.js?v=1"></script>
 <script>
@@ -572,9 +612,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   var imgs=head.querySelectorAll('img'),order=[].map.call(imgs,function(i){return i.dataset.mood});
   function setMood(m){imgs.forEach(function(i){i.classList.toggle('on',i.dataset.mood===m);if(i.dataset.mood===m){var u='url('+i.getAttribute('src')+')';sheen.style.webkitMaskImage=u;sheen.style.maskImage=u;}});if(window.__avSync)__avSync(m);}
   (function(){
-    var M=[['bravo','Bravo','c'],['serio','Sério','b'],['debochado','Confiante','e'],['sorriso','Sorriso','a'],['apaixonado','Apaixonado','d']],N=M.length,keys=M.map(function(x){return x[0]}),idx=3;
+    var M=[['bravo','Bravo','c'],['serio','Sério','b'],['debochado','Confiante','e'],['sorriso','Feliz','a'],['apaixonado','Apaixonado','d']],N=M.length,keys=M.map(function(x){return x[0]}),idx=3;
+    var LBL={en:['Angry','Serious','Confident','Happy','In love'],es:['Enojado','Serio','Seguro','Feliz','Enamorado']};
+    function lbl(j){var l=(document.documentElement.lang||'pt').slice(0,2);return (LBL[l]||[])[j]||M[j][1]}
     var curs=moods.querySelectorAll('.av-cur'),pips=moods.querySelector('.av-pips'),row=moods.querySelector('.av-b-row'),lab=moods.querySelector('.av-b-lab'),tr=moods.querySelector('.av-d-track'),kn=moods.querySelector('.av-d-knob'),fill=moods.querySelector('.av-d-fill');
-    M.forEach(function(m,j){pips.appendChild(document.createElement('i'));var b=document.createElement('button');b.type='button';b.className='av-slot px-notch';b.setAttribute('aria-label',m[1]);b.innerHTML='<img src="assets/avatar/'+m[2]+'.png" alt="">';b.onclick=function(){go(j)};b.onmouseenter=function(){lab.textContent=m[1]};b.onmouseleave=function(){lab.textContent=M[idx][1]};row.appendChild(b);if(j&&j<N-1){var s=document.createElement('div');s.className='av-d-stop';s.style.left=(j/(N-1)*100)+'%';tr.insertBefore(s,kn)}});
+    M.forEach(function(m,j){pips.appendChild(document.createElement('i'));var b=document.createElement('button');b.type='button';b.className='av-slot px-notch';b.setAttribute('aria-label',lbl(j));b.innerHTML='<img src="assets/avatar/'+m[2]+'.png" alt="">';b.onclick=function(){go(j)};b.onmouseenter=function(){lab.textContent=lbl(j)};b.onmouseleave=function(){lab.textContent=lbl(idx)};row.appendChild(b);if(j&&j<N-1){var s=document.createElement('div');s.className='av-d-stop';s.style.left=(j/(N-1)*100)+'%';tr.insertBefore(s,kn)}});
     function pos(p){kn.style.left=p*100+'%';fill.style.width=p*100+'%'}
     function go(j){setMood(keys[(j+N)%N])}
     window.__avNext=function(){go(idx+1)};
@@ -583,8 +625,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     function fitBub(){if(!bub)return;bub.style.width='';var r=document.createRange();r.selectNodeContents(bub);var w=0;[].forEach.call(r.getClientRects(),function(x){w=Math.max(w,x.width)});var b=bub.getBoundingClientRect(),k=b.width?bub.offsetWidth/b.width:1,cs=getComputedStyle(bub);bub.style.width=Math.ceil(w*k+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2)+'px'}
     addEventListener('resize',fitBub);
     window.__avSay=function(m,flash){if(!bub||!bw.classList.contains('av-clicked'))return;bub.textContent=SAY[m]||'';fitBub();if(flash){bw.classList.add('av-say');clearTimeout(sayT);sayT=setTimeout(function(){bw.classList.remove('av-say')},2600)}};
-    window.__avSync=function(m){idx=keys.indexOf(m);window.__avSay(m,true);curs.forEach(function(c){c.textContent=M[idx][1]});lab.textContent=M[idx][1];pips.querySelectorAll('i').forEach(function(p,j){p.classList.toggle('on',j===idx)});row.querySelectorAll('.av-slot').forEach(function(s,j){s.classList.toggle('on',j===idx)});if(!tr.classList.contains('drag'))pos(idx/(N-1))};
+    window.__avSync=function(m){idx=keys.indexOf(m);window.__avSay(m,true);curs.forEach(function(c){c.textContent=lbl(idx)});lab.textContent=lbl(idx);pips.querySelectorAll('i').forEach(function(p,j){p.classList.toggle('on',j===idx)});row.querySelectorAll('.av-slot').forEach(function(s,j){s.classList.toggle('on',j===idx)});if(!tr.classList.contains('drag'))pos(idx/(N-1))};
     moods.querySelectorAll('.av-arrow').forEach(function(b){b.onclick=function(){go(idx+ +b.dataset.d)}});
+    new MutationObserver(function(){curs.forEach(function(c){c.textContent=lbl(idx)});lab.textContent=lbl(idx);row.querySelectorAll('.av-slot').forEach(function(s,j){s.setAttribute('aria-label',lbl(j))})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     function mv(e){var r=tr.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));pos(p);var n=Math.round(p*(N-1));if(n!==idx)go(n)}
     tr.onpointerdown=function(e){tr.classList.add('drag');tr.setPointerCapture(e.pointerId);mv(e)};tr.onpointermove=function(e){if(tr.classList.contains('drag'))mv(e)};tr.onpointerup=tr.onpointercancel=function(){tr.classList.remove('drag');pos(idx/(N-1))};
     moods.dataset.style='d';

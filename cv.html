@@ -23,6 +23,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 *{margin:0;padding:0;box-sizing:border-box}
 h1,h2,h3,h4{font-weight:inherit}
 doc-page:not(:defined){visibility:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* celular: o currículo vira página corrida, sem folha A4 */
+@media screen and (max-width:700px){
+  body{background:#fff}
+  doc-page{--doc-page-w:100%!important;min-width:0!important;min-height:0!important;padding:0!important;background:#fff!important}
+  .page{width:auto!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;container-type:normal!important;padding:24px 20px 8px!important;margin:0!important;box-shadow:none!important;border-radius:0!important}
+  .page + .page{padding-top:0!important}
+  .page-foot{display:none!important}
+  .entry-row{flex-wrap:wrap;gap:2px 12px}
+  .cv-top{padding:12px 16px}
+}
 :root{--ink:#16130f;--ink-soft:#3d372e;--ink-mute:#6b6055;--line:rgba(0,0,0,.16);--line-soft:rgba(0,0,0,.08);--accent:#1f7a4d;--accent-2:#5c449e;--display:'Space Grotesk',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--label:'Space Grotesk',system-ui,sans-serif}
 /* barra de tela — não existe no papel */
 .cv-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 22px;background:#141318;border-bottom:1px solid rgba(236,228,214,.1)}

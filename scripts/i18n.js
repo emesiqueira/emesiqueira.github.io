@@ -7,6 +7,9 @@
 (function () {
   const DICT = {
     pt: {
+      "av.mood": "Humor",
+      "av.end1": "Bravo",
+      "av.end2": "Apaixonado",
       "nav.about": "Sobre mim",
       "nav.projects": "Projetos",
       "nav.cv": "Currículo",
@@ -96,6 +99,9 @@
       "foot.copy": "© 2026 Emerson Siqueira · UX/UI &amp; Product Designer"
     },
     en: {
+      "av.mood": "Mood",
+      "av.end1": "Angry",
+      "av.end2": "In love",
       "nav.about": "About",
       "nav.projects": "Projects",
       "nav.cv": "Resume",
@@ -185,6 +191,9 @@
       "foot.copy": "© 2026 Emerson Siqueira · UX/UI &amp; Product Designer"
     },
     es: {
+      "av.mood": "Ánimo",
+      "av.end1": "Enojado",
+      "av.end2": "Enamorado",
       "nav.about": "Sobre mí",
       "nav.projects": "Proyectos",
       "nav.cv": "Currículum",

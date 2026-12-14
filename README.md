@@ -1,36 +1,32 @@
 # Emerson Siqueira · Portfólio
 
-Product Designer com 6 anos de estrada, pós-graduando em IHC e UX pela PUC-Rio. Da pesquisa à entrega: método, protótipo e métricas reais.
+Sou Product Designer e trabalho com UX/UI há 6 anos, em produtos de educação, saúde, governo e publicidade. Hoje estou na MedRoom, uma edtech que usa realidade virtual no ensino de saúde. Sou pós-graduado em IHC e UX pela PUC-Rio.
 
 🔗 **[emesiqueira.github.io](https://emesiqueira.github.io)**
 
+## Projetos
+
+- **[Redesenho do consultório virtual](https://emesiqueira.github.io/cases/anamnesis-consultorio.html)**: como a sala branca do simulador de consultas virou um consultório mais agradável, com itens validados por médicos.
+- **[Criação de personagens](https://emesiqueira.github.io/cases/anamnesis-personagens.html)**: a tela para criar os pacientes virtuais dos novos casos, do primeiro protótipo até a versão final.
+
 ## Sobre o site
 
-Portfólio pessoal em HTML, CSS e JavaScript puros, sem frameworks nem etapa de build.
+Desenhei e desenvolvi o site do zero, em HTML, CSS e JavaScript, sem frameworks.
 
-- Avatar 3D com seletor de humor (troca de expressão)
-- Site e currículo em três idiomas: português, inglês e espanhol
-- Currículo em A4 que pode ser baixado em PDF direto do navegador
-- Formulário de contato via FormSubmit
-- Efeitos sonoros de interface, que podem ser desligados
+- Avatar que muda de humor quando você clica no rosto
+- Site e currículo em português, inglês e espanhol
+- Currículo em PDF nos três idiomas, pronto para leitura por sistemas de recrutamento (ATS)
+- Formulário de contato e efeitos sonoros que podem ser desligados
 
 ## Estrutura
 
 ```
 index.html        página principal
-cv.html           currículo (A4, imprimível)
+cv.html           currículo
 cases/            estudos de caso
-assets/           imagens, avatar e mídia
-scripts/          i18n, animações e interações
-styles/           folhas de estilo
-```
-
-## Rodar localmente
-
-Abra o `index.html` no navegador, ou sirva a pasta:
-
-```
-npx serve .
+assets/           imagens, avatar e PDFs
+scripts/          traduções e interações
+styles/           estilos
 ```
 
 ## Contato
