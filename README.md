@@ -1,10 +1,12 @@
 # emesiqueira.github.io
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white)
-![Lighthouse](https://img.shields.io/badge/Lighthouse-SEO%20100-0CCE6B?logo=lighthouse&logoColor=white)
+<p>
+  <a name="stack"><img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5"></a>
+  <a name="stack"><img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3"></a>
+  <a name="stack"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"></a>
+  <a name="stack"><img src="https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
+  <a name="stack"><img src="https://img.shields.io/badge/Lighthouse-SEO%20100-0CCE6B?logo=lighthouse&logoColor=white" alt="Lighthouse SEO 100"></a>
+</p>
 
 Portfólio pessoal de Emerson Siqueira, Product Designer. Reúne estudos de caso de projetos de UX/UI, a trajetória profissional e o currículo em três idiomas. O design e o código foram feitos por ele.
 
