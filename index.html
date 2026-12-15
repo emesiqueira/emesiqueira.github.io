@@ -107,7 +107,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .av-bubble{position:absolute;right:4px;top:1%;z-index:4;font-family:var(--pixel);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:var(--cream);color:#1a1820;padding:8px 10px;box-shadow:0 -4px 0 0 var(--cream),0 4px 0 0 var(--cream),-4px 0 0 0 var(--cream),4px 0 0 0 var(--cream);opacity:0;transform:translateY(8px) scale(.9);transform-origin:0 100%;transition:opacity .2s var(--ease),transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
     .av-bubble::after{content:"";position:absolute;left:18px;bottom:-16px;width:18px;height:12px;background:var(--cream);clip-path:polygon(6px 0,18px 0,18px 4px,12px 4px,12px 8px,6px 8px,6px 12px,0 12px,0 8px,3px 8px,3px 4px,6px 4px)}
     /* desktop: só aparece com o mouse em cima; celular: aparece por ~2,5s após cada toque */
-    .g-portrait-wrap:has(.av-stage:hover) .av-bubble{opacity:1;transform:none}
+    @media (hover:hover){.g-portrait-wrap:has(.av-stage:hover) .av-bubble{opacity:1;transform:none}}
     @media (hover:none){.g-portrait-wrap.av-say .av-bubble{opacity:1;transform:none}}
     .av-bubble{white-space:normal;width:max-content;max-width:min(210px,calc(100vw - 2 * var(--pad) - 8px));line-height:1.55;text-align:center;text-wrap:balance}
     /* rosto inclina um pouco no hover (no palco, porque o JS já move a cabeça) */
@@ -236,8 +236,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .foot-v2 .copy{text-align:center;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;letter-spacing:.04em}
 .foot-v2 .copy{text-wrap:balance}
 @media (max-width:380px){.nav-right{gap:6px}.nav-right .btn{padding:7px 10px;font-size:12px}.lang-btn{padding-left:8px;padding-right:8px;gap:4px}}
+/* celular: primeira dobra mais leve e com respiro abaixo do menu */
+@media (max-width:760px){#hero.g-hero{padding-top:64px}#hero .g-portrait-wrap{width:min(264px,68%)}#hero .av-d{width:min(264px,100%)}#hero .av-ctl{margin-top:4px}#hero .avail{margin-top:12px}#hero .avail [data-i18n]{text-wrap:balance}}
 /* celular: faixa que rola menor, no tamanho do resto do texto */
-@media (max-width:760px){.marquee-track{gap:28px;padding:14px 20px}.marquee-item{font-size:11.5px;letter-spacing:.14em;gap:28px}}
+.marquee-track{gap:0;padding-left:0;padding-right:0;--mq-dur:78s;animation-duration:78s}.marquee-group{display:flex;flex:none;gap:56px;padding-right:56px}
+@media (max-width:760px){.marquee-track{padding:14px 0}.marquee-group{gap:28px;padding-right:28px}.marquee-item{font-size:11.5px;letter-spacing:.14em;gap:28px}}
 /* rodapé: e-mail vira ícone (mailto) junto das redes */
 .foot-v2 .mail-copy{display:none}
 .foot-v2 .social[href^="mailto:"] svg{width:17px;height:17px}
@@ -348,8 +351,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span>
-    <span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span>
+    <div class="marquee-group"><span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span><span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span><span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span></div>
+    <div class="marquee-group"><span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span><span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span><span class="marquee-item">Product Design</span><span class="marquee-item">UX Research</span><span class="marquee-item">UI Design</span><span class="marquee-item">Design Systems</span></div>
   </div>
 </div>
 
@@ -401,7 +404,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <!-- lista de cases: cada projeto novo entra como mais um <a class="proj-card proj-wide"> aqui -->
     <div class="g-proj-grid proj-list">
       <a class="proj-card proj-wide px-notch" href="cases/anamnesis-consultorio.html">
-        <div class="proj-thumb" style="background-image:url('assets/cases/anamnesis/resultado-cena.webp');" role="img" aria-label="Consultório virtual redesenhado do MedRoom Anamnesis, com o paciente virtual à mesa."></div>
+        <div class="proj-thumb" style="background-image:url('assets/cases/anamnesis/capa.webp');background-size:contain;background-repeat:no-repeat;background-color:#141318;" role="img" aria-label="Antes e depois do consultório virtual do MedRoom Anamnesis."></div>
         <div class="proj-body">
           <span class="proj-kicker">MedRoom Anamnesis</span>
           <h3 data-i18n="cardA.title">Redesenho do consultório virtual</h3>
@@ -416,11 +419,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
       </a>
       <a class="proj-card proj-wide px-notch" href="cases/anamnesis-personagens.html">
-        <div class="proj-thumb" style="background-image:url('assets/cases/personagens/final-corpo.webp');" role="img" aria-label="Tela de criação de personagem do MedRoom Anamnesis, com o paciente virtual no consultório e controles nas laterais."></div>
+        <div class="proj-thumb" style="background-image:url('assets/cases/personagens/capa.webp');background-size:contain;background-repeat:no-repeat;background-color:#141318;" role="img" aria-label="Tela de criação de personagem do MedRoom Anamnesis, com os componentes da interface em destaque sobre o paciente virtual."></div>
         <div class="proj-body">
           <span class="proj-kicker">MedRoom Anamnesis</span>
           <h3 data-i18n="cardB.title">Criação de personagens</h3>
-          <p data-i18n="cardB.desc">Área para o time acadêmico criar os próprios pacientes virtuais, com termos validados com um médico.</p>
+          <p data-i18n="cardB.desc">Área para os professores criarem os próprios pacientes virtuais, com termos validados com médicos.</p>
           <div class="proj-tags"><span class="proj-tag">UX/UI</span><span class="proj-tag">Design system</span></div>
           <div class="proj-facts">
             <div class="proj-fact"><span class="k" data-i18n="cardA.k1">Papel</span><span class="v">Product Designer</span></div>
@@ -602,7 +605,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <script defer src="scripts/immersive.js?v=2"></script>
-<script src="scripts/i18n.js?v=17"></script>
+<script src="scripts/i18n.js?v=18"></script>
 <script src="scripts/typerot.js?v=2"></script>
 <script src="scripts/rails.js?v=1"></script>
 <script>

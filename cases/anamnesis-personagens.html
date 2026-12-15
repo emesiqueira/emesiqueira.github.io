@@ -58,7 +58,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ficha do projeto, abaixo do antes x depois */
     .cz-meta { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; border-top: 1px solid var(--line); padding-top: 22px; }
     .cz-meta dt { font-family: var(--pixel); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
-    .cz-meta dd { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+    .cz-meta dd { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink); text-wrap: balance; }
 
     /* seções */
     .cz-sec { padding: clamp(64px, 8vw, 110px) 0 0; }
@@ -76,7 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cz-steps li { padding: 20px; border: 1px solid var(--line); background: var(--bg-2); }
     .cz-steps .n { font-family: var(--pixel); font-size: 11px; letter-spacing: .1em; color: var(--mint); }
     .cz-steps h3 { margin-top: 10px; font-family: var(--chunk); font-weight: 700; font-size: 17px; line-height: 1.25; color: var(--ink); }
-    .cz-steps p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+    .cz-steps p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
 
     /* galerias: imagens na proporção original, sem corte */
     .cz-refs { margin-top: 30px; columns: 3 220px; column-gap: 12px; }
@@ -99,11 +99,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cz-items li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
     .cz-items li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--mint); }
     .cz-items p { margin-top: 18px; max-width: 660px; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+    .cz-items p:first-child { margin-top: 0; }
 
     /* fechamento */
     .cz-end { margin-top: clamp(56px, 7vw, 88px); padding: 24px 0 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
     .cz-end p { font-family: var(--serif); font-weight: 600; font-size: 18px; }
     .cz-end .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cz-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 32px; }
+    .cz-end .btn { gap: 10px; }
+    .cz-end .btn svg { width: 16px; height: 16px; flex: none; }
+    @media (max-width: 600px) { .cz-end { flex-direction: column; align-items: stretch; } .cz-end .btn { justify-content: center; } }
 
     /* cursor em pixel — mesmo da home */
     html, body { cursor: url("../assets/cursor/px-arrow.svg?v=4") 0 0, auto; }
@@ -126,6 +131,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </style>
   <style>
     /* decisões: texto + par de imagens (antes / depois) */
+    .ui-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .ui-card { margin: 0; display: flex; flex-direction: column; }
+    .ui-w6 { grid-column: span 6; } .ui-w3 { grid-column: span 3; } .ui-w2 { grid-column: span 2; }
+    .ui-shot { display: grid; place-items: center; padding: clamp(18px, 2.4vw, 28px); background: rgba(236,228,214,0.035); border: 1px solid var(--line-soft); }
+    .ui-grid { --s: .7; }
+    .ui-shot img { display: block; width: calc(var(--w, 100%) * var(--s)); max-width: 100%; height: auto; }
+    .ui-card figcaption { margin-top: 14px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
+    .ui-card figcaption b { display: block; margin-bottom: 4px; font-family: var(--chunk); font-weight: 700; font-size: 16px; color: var(--ink); }
+    .ui-w3 .ui-shot { min-height: 150px; } .ui-w2 .ui-shot { min-height: 290px; }
+    @media (max-width: 900px) { .ui-w3, .ui-w2 { grid-column: span 6; } .ui-grid { gap: 28px; } .ui-w3 .ui-shot, .ui-w2 .ui-shot { min-height: 0; } }
     .cz-dec { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
     .cz-dec:first-of-type { margin-top: 30px; }
     .cz-dec h3 { font-family: var(--chunk); font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--ink); }
@@ -136,16 +151,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cz-start { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .cz-start img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); }
     .cz-refs2 { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    .cz-refs2 img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); }
+    .cz-refs2 img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-soft); }
     .cz-ui { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    .cz-ui figure, .cz-ui-one { margin: 0; padding: 16px; background: #eef2f7; border: 1px solid var(--line-soft); }
+    .cz-ui figure, .cz-ui-one { margin: 0; }
     .cz-ui img, .cz-ui-one img { display: block; width: 100%; height: auto; }
-    .cz-ui-one { display: grid; place-items: center; aspect-ratio: 16 / 9; }
+    .cz-ui-one { max-width: 560px; }
     .cz-ctl { margin: 0; max-width: 380px; }
     .cz-ctl img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); }
     .cz-dec-1 { grid-template-columns: minmax(0, 1fr); }
     .cz-v { margin-top: 30px; }
     .cz-dec-1 .terms { max-width: 520px; }
+    @media (max-width: 600px) { .cz-dec .terms { font-size: 13px; column-gap: 12px; } .cz-dec .terms span { white-space: nowrap; } }
+    .cz-before { margin: 0; } .cz-before .ui-shot img { width: 242px; }
+    .cz-dec-1 > div > p { max-width: 760px; }
     @media (max-width: 900px) { .cz-dec { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .cz-start, .cz-refs2, .cz-v { grid-template-columns: 1fr; } }
   </style>
@@ -181,18 +199,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <header class="cz cz-hero">
     <span class="cz-eyebrow">MedRoom Anamnesis</span>
     <h1>Criação de personagens para novos casos</h1>
-    <p class="lead">Uma área onde o time acadêmico pode criar os próprios pacientes virtuais, para usar em casos de anamnese criados por eles.</p>
+    <p class="lead">Uma área onde os professores podem criar os próprios pacientes virtuais, para usar em casos de anamnese criados por eles.</p>
   </header>
 
   <section class="cz" aria-label="Tela final">
     <figure class="cz-full" style="margin-top:0">
-      <img src="../assets/cases/personagens/final-corpo.webp" alt="Tela final de criação de personagem: paciente virtual de corpo inteiro no novo consultório, com controles de corpo à esquerda, formato à direita, abas no topo e barra de visualização embaixo." />
+      <picture><source media="(max-width: 600px)" srcset="../assets/cases/personagens/capa-m.webp" width="1700" height="930" /><img src="../assets/cases/personagens/capa.webp" width="2000" height="1120" alt="Tela de criação de personagem com os componentes destacados: barra de grupos no topo, tipo de corpo e idade à esquerda, estatura e volumes à direita e a barra de girar e visões embaixo, sobre o paciente virtual no novo consultório." /></picture>
     </figure>
     <dl class="cz-meta">
       <div><dt>Papel</dt><dd>Product Designer</dd></div>
       <div><dt>Produto</dt><dd>Simulador de anamnese com pacientes virtuais de IA</dd></div>
       <div><dt>Com quem</dt><dd>Time acadêmico, equipe 3D e médicos</dd></div>
-      <div><dt>Base</dt><dd>Design system que criei para o produto</dd></div>
+      <div><dt>Ferramentas</dt><dd>Figma, IA generativa e design system</dd></div>
       <div><dt>Etapas</dt><dd>Pesquisa, desenvolvimento, teste e entrega</dd></div>
       <div><dt>Ano</dt><dd>2026</dd></div>
     </dl>
@@ -203,14 +221,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="cz-text">
       <span class="cz-num">01</span>
       <h2 id="s1">O problema</h2>
-      <p class="body">Até então, os estudantes faziam anamneses de casos e personagens criados pela própria MedRoom.</p>
-      <p class="body">O time acadêmico, que está mais perto dos alunos, sentiu a necessidade de <strong>criar casos novos e, com eles, personagens novos</strong>. A equipe 3D já tinha um primeiro protótipo do personagem e do cenário.</p>
-      <p class="body">Meu trabalho foi desenhar onde e como essa personalização acontece.</p>
+      <p class="body">Os estudantes faziam anamneses com casos e personagens já criados pela MedRoom. O time acadêmico percebeu que seria importante os professores das instituições <strong>criarem os próprios casos e, com eles, os próprios personagens</strong>.</p>
+      <p class="body">A equipe 3D já tinha um esboço da tela e do cenário. Meu trabalho foi desenhar a interface de personalização dos personagens, seguindo os componentes que o produto já usa.</p>
     </div>
     <div class="cz-start">
       <img src="../assets/cases/personagens/inicio-interface.webp" alt="Protótipo inicial da equipe 3D: personagem cinza com botões Tipo1, Tipo2, Gênero, Corpo e Cabeça." loading="lazy" />
-      <img src="../assets/cases/personagens/inicio-prototipo.webp" alt="Protótipo da equipe 3D: personagem no consultório antigo com controles de posição, zoom e rotação." loading="lazy" />
       <img src="../assets/cases/personagens/inicio-personagem.webp" alt="Personagem de corpo inteiro no consultório antigo, sem interface." loading="lazy" />
+      <img src="../assets/cases/personagens/inicio-prototipo.webp" alt="Protótipo da equipe 3D: personagem no consultório antigo com controles de posição, zoom e rotação." loading="lazy" />
     </div>
     <p class="cz-cap">O ponto de partida da equipe 3D.</p>
   </section>
@@ -220,10 +237,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <span class="cz-num">02</span>
     <h2 id="s2">Processo</h2>
     <ol class="cz-steps">
-      <li><span class="n">01</span><h3>Pesquisa</h3><p>Avaliei o que a equipe 3D tinha: o cenário, o protótipo e a forma como pensavam a personalização. Busquei referências em jogos como The Sims, Fortnite e Skyrim.</p></li>
-      <li><span class="n">02</span><h3>Desenvolvimento</h3><p>Desenhei a tela a partir do design system que criei para o produto. Usei IA para gerar variações e propostas até chegar na versão final da interface.</p></li>
-      <li><span class="n">03</span><h3>Teste</h3><p>Validei com um médico os termos usados nos controles, trocando palavras informais por termos mais acadêmicos.</p></li>
-      <li><span class="n">04</span><h3>Entrega</h3><p>Entreguei as telas ao time, já prontas para receber novas opções no futuro.</p></li>
+      <li><span class="n">01</span><h3>Pesquisa</h3><p>Analisei o protótipo e o cenário da equipe 3D e busquei referências em jogos como The Sims, Fortnite e Skyrim.</p></li>
+      <li><span class="n">02</span><h3>Desenvolvimento</h3><p>Levantei ideias com IA e desenhei a interface no Figma, com o design system que criei para o produto.</p></li>
+      <li><span class="n">03</span><h3>Teste</h3><p>Revisei com médicos os nomes e as escalas de cada controle.</p></li>
+      <li><span class="n">04</span><h3>Entrega</h3><p>Entreguei as telas prontas para receber novas opções.</p></li>
     </ol>
     <div class="cz-refs2">
       <img src="../assets/cases/personagens/ref-sims.webp" alt="Referência: tela de criação de personagem do The Sims 4." loading="lazy" />
@@ -238,99 +255,94 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <span class="cz-num">03</span>
     <h2 id="s3">Decisões de design</h2>
 
-    <div class="cz-dec">
+    <div class="cz-dec cz-dec-1">
       <div>
         <h3>Uma tela pensada para crescer</h3>
-        <p>As opções de personalização vão entrar aos poucos. No começo, só corpo e pele, então a primeira versão não tem barra superior. Quando entrarem rosto, roupa e outros itens, a barra superior separa cada grupo.</p>
-      </div>
-      <figure class="cz-full" style="margin-top:0"><img src="../assets/cases/personagens/v2-final-corpo.webp" alt="Tela com a barra superior: abas Corpo, Pele e idade, Rosto e Roupa." loading="lazy" /><figcaption class="cz-cap">A barra superior separa cada grupo de opções.</figcaption></figure>
-    </div>
-
-    <div class="cz-dec">
-      <div>
-        <h3>Duas visões: corpo e rosto</h3>
-        <p>A visão de corpo serve para ver proporção e roupa. Mas, na consulta, o paciente aparece em plano médio, com foco no rosto. Por isso a barra inferior tem as duas visões, para ver o personagem como ele vai aparecer no atendimento.</p>
+        <p>A V1 tinha só as opções de corpo e pele, e todas couberam nas laterais da tela. Como já sabíamos que rosto, roupa e outros itens entrariam em breve, deixei desenhada a barra superior. A partir da V2, ela separa as opções em grupos sem mudar a estrutura da tela, o que facilita o desenvolvimento das próximas versões.</p>
       </div>
       <div class="cz-pair">
-        <figure><img src="../assets/cases/personagens/v2-corpo.webp" alt="Visão de corpo inteiro." loading="lazy" /><figcaption>Corpo</figcaption></figure>
-        <figure><img src="../assets/cases/personagens/v2-rosto.webp" alt="Visão aproximada do rosto, em plano médio." loading="lazy" /><figcaption>Rosto</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="cz-dec">
-      <div>
-        <h3>Girar com menos cliques</h3>
-        <p>No protótipo, girar o personagem pedia muitos cliques. Na nova tela, uma volta completa leva 4 cliques, pelos botões ao lado de "Girar".</p>
-      </div>
-      <div class="cz-pair">
-        <figure><img src="../assets/cases/personagens/inicio-prototipo.webp" alt="Protótipo da equipe 3D com botões Rotate Left, Rotate Right, mais e menos." loading="lazy" /><figcaption>Antes</figcaption></figure>
-        <figure><div class="cz-ui-one"><img src="../assets/cases/personagens/ui-girar.webp" alt="Nova barra inferior: setas de girar dos dois lados e as visões Corpo e Rosto." loading="lazy" /></div><figcaption>Depois</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="cz-dec">
-      <div>
-        <h3>Dois jeitos de ajustar</h3>
-        <p>Cada controle pode ser ajustado de duas formas: arrastando o marcador com o mouse ou clicando nas setas das pontas, um passo por vez. O valor escolhido aparece em texto no canto de cada controle, como "Médio" ou "Menor volume".</p>
-      </div>
-      <div class="cz-ui">
-        <figure><img src="../assets/cases/personagens/ui-corpo.webp" alt="Grupo Corpo: tipo de corpo, estatura, volume corporal e volume muscular, cada controle com setas nas pontas e o valor escrito no canto." loading="lazy" /></figure>
-        <figure><img src="../assets/cases/personagens/ui-pele.webp" alt="Grupo Pele: quatro tons de pele para escolher e um controle de ajuste do tom com setas." loading="lazy" /></figure>
+        <figure><img src="../assets/cases/personagens/v1-final-corpo.webp" alt="Primeira versão: opções de corpo e pele nas laterais, sem barra superior." loading="lazy" /><figcaption>V1: todas as opções à vista na tela</figcaption></figure>
+        <figure><img src="../assets/cases/personagens/v2-final-corpo.webp" alt="Próxima versão: barra superior com Corpo, Pele e idade, Rosto e Roupa." loading="lazy" /><figcaption>V2: opções agrupadas na barra superior</figcaption></figure>
       </div>
     </div>
 
     <div class="cz-dec cz-dec-1">
       <div>
-        <h3>Termos validados com um médico</h3>
-        <p>Os primeiros controles usavam palavras como "gordo" e "magro". Revisei os textos com um médico e troquei por termos mais acadêmicos.</p>
+        <h3>Duas visões: corpo e rosto</h3>
+        <p>No protótipo, a câmera era livre: era preciso ir clicando para aproximar até achar um bom enquadramento. Troquei por duas visões fixas: corpo inteiro, para ver proporções e roupa, e rosto em plano médio, o mesmo enquadramento da consulta.</p>
+      </div>
+      <div class="cz-pair">
+        <figure><img src="../assets/cases/personagens/visao-corpo.webp" alt="Visão de corpo: paciente de corpo inteiro no consultório." loading="lazy" /><figcaption>Corpo</figcaption></figure>
+        <figure><img src="../assets/cases/personagens/visao-rosto.webp" alt="Visão de rosto: paciente em plano médio, como aparece na consulta." loading="lazy" /><figcaption>Rosto</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cz-dec cz-dec-1 cz-terms">
+      <div>
+        <h3>Termos validados com médicos</h3>
+        <p>A primeira versão usava palavras do dia a dia, como "gordo" e "fraco", que podem soar pejorativas e reforçar preconceitos. Revisei os nomes com médicos para chegar a termos corretos e acadêmicos, que descrevem o corpo sem julgamento.</p>
         <div class="terms">
+          <span>Homem / Mulher</span><span>Masculino / Feminino</span>
           <span>Altura</span><span>Estatura</span>
+          <span>Baixo / Alto</span><span>Mais baixa / Mais alta</span>
           <span>Peso</span><span>Volume corporal</span>
-          <span>Musculatura</span><span>Volume muscular</span>
           <span>Magro / Gordo</span><span>Menor volume / Maior volume</span>
+          <span>Musculatura</span><span>Volume muscular</span>
+          <span>Fraco / Forte</span><span>Menor volume / Maior volume</span>
         </div>
       </div>
           </div>
   </section>
 
-  <!-- 04 RESULTADO -->
-  <section class="cz cz-sec" aria-labelledby="s4">
+  <!-- 04 INTERFACE -->
+  <section class="cz cz-sec" aria-labelledby="s-ui">
     <div class="cz-text">
       <span class="cz-num">04</span>
-      <h2 id="s4">Resultado</h2>
-      <p class="body">A tela foi entregue em duas versões. A V1 começa com corpo e pele. A V2 adiciona a barra superior para as próximas opções. Os personagens aparecem no <a class="tl" href="anamnesis-consultorio.html">novo consultório</a>.</p>
+      <h2 id="s-ui">Interface</h2>
+      <p class="body">Todos os componentes dos painéis foram criados seguindo o design system: nome do controle à esquerda, valor à direita e azul só no que está selecionado.</p>
     </div>
-    <div class="cz-pair cz-v">
-      <figure><img src="../assets/cases/personagens/v1-final-corpo.webp" alt="V1, visão de corpo: grupos Corpo e Pele nas laterais, sem barra superior." loading="lazy" /><figcaption>V1 · Corpo</figcaption></figure>
-      <figure><img src="../assets/cases/personagens/v1-final-rosto.webp" alt="V1, visão de rosto: paciente em plano médio, sem barra superior." loading="lazy" /><figcaption>V1 · Rosto</figcaption></figure>
-    </div>
-    <p class="cz-cap">V1: corpo e pele, sem barra superior.</p>
-    <div class="cz-pair cz-v">
-      <figure><img src="../assets/cases/personagens/v2-final-corpo.webp" alt="V2, visão de corpo: barra superior com Corpo, Pele e idade, Rosto e Roupa." loading="lazy" /><figcaption>V2 · Corpo</figcaption></figure>
-      <figure><img src="../assets/cases/personagens/v2-final-rosto.webp" alt="V2, visão de rosto: paciente em plano médio, com a barra superior." loading="lazy" /><figcaption>V2 · Rosto</figcaption></figure>
-    </div>
-    <p class="cz-cap">V2: com a barra superior, pronta para mais opções.</p>
-    <div class="cz-items">
-      <h3>O que dá para ajustar</h3>
-      <ul>
-        <li>Tipo de corpo e idade</li>
-        <li>Estatura</li>
-        <li>Volume corporal e muscular</li>
-        <li>Tom de pele e ajuste do tom</li>
-        <li>Visão de corpo e de rosto</li>
-        <li>Rotação em 4 cliques</li>
-      </ul>
-      <p>O time acadêmico passa a criar os próprios pacientes para novos casos. A tela segue o design system do produto, usa termos revisados por um médico e começa simples, com corpo e pele. Quando entrarem rosto, roupa e outras opções, a barra superior organiza tudo sem mudar a estrutura.</p>
+    <div class="ui-grid">
+      <figure class="ui-card ui-w6">
+        <div class="ui-shot"><img src="../assets/cases/personagens/ui-header-m.webp" width="620" height="64" style="--w:620px" alt="Cabeçalho: voltar para Personagens, título Novo personagem e os botões Cancelar e Confirmar." loading="lazy" /></div>
+        <figcaption><b>Cabeçalho</b>Uma área separada do sistema, com voltar, cancelar e confirmar.</figcaption>
+      </figure>
+      <figure class="ui-card ui-w3">
+        <div class="ui-shot"><img src="../assets/cases/personagens/ui-grupos.webp" width="607" height="96" style="--w:607px" alt="Barra de grupos: Corpo, Pele e idade, Rosto e Roupa, com setas nas pontas." loading="lazy" /></div>
+        <figcaption><b>Barra de grupos</b>Separa as opções em Corpo, Pele e idade, Rosto e Roupa.</figcaption>
+      </figure>
+      <figure class="ui-card ui-w3">
+        <div class="ui-shot"><img src="../assets/cases/personagens/ui-barra.webp" width="461" height="101" style="--w:461px" alt="Barra inferior: Girar com setas dos dois lados e as visões Corpo e Rosto." loading="lazy" /></div>
+        <figcaption><b>Barra inferior</b>O botão Girar dá uma volta completa em 4 cliques, sem o excesso de cliques da câmera livre. Ao lado, as visões de enquadramento: corpo e rosto.</figcaption>
+      </figure>
+      <figure class="ui-card ui-w2">
+        <div class="ui-shot"><img src="../assets/cases/personagens/ui-corpo-idade.webp" width="360" height="288" style="--w:360px" alt="Tipo de corpo, Masculino ou Feminino, e faixas de idade com os anos de cada uma." loading="lazy" /></div>
+        <figcaption><b>Tipo de corpo e idade</b>Escolhas fechadas viram botões, e cada faixa de idade mostra os anos.</figcaption>
+      </figure>
+      <figure class="ui-card ui-w2">
+        <div class="ui-shot"><img src="../assets/cases/personagens/ui-formato.webp" width="360" height="333" style="--w:360px" alt="Controles de estatura, volume corporal e volume muscular, com setas nas pontas e o valor escrito no canto." loading="lazy" /></div>
+        <figcaption><b>Estatura e volumes</b>Ajuste arrastando o marcador ou pelas setas. O valor escolhido aparece no canto superior direito.</figcaption>
+      </figure>
+      <figure class="ui-card ui-w2">
+        <div class="ui-shot"><img src="../assets/cases/personagens/ui-pele.webp" width="360" height="226" style="--w:360px" alt="Quatro tons de pele para escolher e um controle de ajuste do tom." loading="lazy" /></div>
+        <figcaption><b>Tom de pele</b>Quatro tons de base e um ajuste fino do tom, que também tem setas para facilitar o uso.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <footer class="cz cz-end">
-    <p>Outros projetos</p>
-    <div class="btns">
-      <a class="btn btn-ghost" href="anamnesis-consultorio.html">Case anterior: consultório virtual</a>
-      <a class="btn btn-mint" href="../index.html#contato">Fale comigo</a>
+  <!-- 05 RESULTADO -->
+  <section class="cz cz-sec" aria-labelledby="s4">
+    <div class="cz-text">
+      <span class="cz-num">05</span>
+      <h2 id="s4">Resultado</h2>
+      <p class="body">Os professores passam a criar os próprios pacientes para novos casos, que aparecem no <a class="tl" href="anamnesis-consultorio.html">novo consultório</a>. A V1 começa com corpo e pele, e a V2 está pronta para receber outras opções.</p>
     </div>
-  </footer>
+    <figure class="cz-full"><img src="../assets/cases/personagens/v2-final-rosto.webp" alt="V2, visão de rosto: paciente em plano médio, com a barra superior." loading="lazy" /><figcaption class="cz-cap">V2, visão de rosto, com a barra superior.</figcaption></figure>
+  </section>
+
+  <nav class="cz cz-end" aria-label="Navegação entre páginas">
+    <a class="btn btn-ghost" href="../index.html#projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar ao portfólio</a>
+    <a class="btn btn-mint" href="anamnesis-consultorio.html">Case anterior: consultório virtual <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </nav>
 </main>
 
 <style>.tl{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.tl:hover{color:var(--mint)}</style>
