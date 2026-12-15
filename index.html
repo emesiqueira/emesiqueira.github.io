@@ -33,8 +33,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:image" content="https://emesiqueira.github.io/assets/og-image.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&display=swap&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/portfolio-v2.css?v=28" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="image" href="assets/avatar/a.webp?v=3" fetchpriority="high" />
+  <link rel="stylesheet" href="styles/portfolio-v2.css?v=29" />
   <link rel="stylesheet" href="styles/immersive.css?v=2" />
   <style>
     /* ===== V1 GRIMÓRIO — editorial dark, sparse margin stickers ===== */
@@ -288,7 +291,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </button>
     <a class="btn btn-mint" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
     <div class="lang-switch" id="langSwitch">
-      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" title="Idioma">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span id="langCur">PT</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="6 9 12 15 18 9"/></svg>
@@ -328,11 +331,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="av-stage" id="avStage" role="img" aria-label="Avatar do Emerson — clique para trocar a expressão">
           <div class="av-shadow"></div>
           <div class="av-head" id="avHead">
-            <img class="on" data-mood="sorriso" src="assets/avatar/a.png?v=2" alt="" draggable="false" />
-            <img data-mood="serio" src="assets/avatar/b.png?v=2" alt="" draggable="false" />
-            <img data-mood="debochado" src="assets/avatar/e.png?v=2" alt="" draggable="false" />
-            <img data-mood="apaixonado" src="assets/avatar/d.png?v=2" alt="" draggable="false" />
-            <img data-mood="bravo" src="assets/avatar/c.png?v=2" alt="" draggable="false" />
+            <img class="on" data-mood="sorriso" src="assets/avatar/a.webp?v=3" width="600" height="808" fetchpriority="high" alt="" draggable="false" />
+            <img data-mood="serio" src="assets/avatar/b.webp?v=3" width="600" height="802" alt="" draggable="false" />
+            <img data-mood="debochado" src="assets/avatar/e.webp?v=3" width="600" height="783" alt="" draggable="false" />
+            <img data-mood="apaixonado" src="assets/avatar/d.webp?v=3" width="600" height="780" alt="" draggable="false" />
+            <img data-mood="bravo" src="assets/avatar/c.webp?v=3" width="600" height="780" alt="" draggable="false" />
             <div class="av-sheen" id="avSheen"></div>
           </div>
         </div>
@@ -360,13 +363,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <section class="wrap" style="padding: clamp(40px,5vw,64px) var(--pad);">
   <p class="clients-label">Marcas com que trabalhei</p>
   <div class="clients" data-rail="dots" data-rail-group="3">
-    <div class="client-logo" style="--h:37px"><img src="assets/business-6.png" alt="Ânima Educação" /></div>
-    <div class="client-logo" style="--h:44px"><img src="assets/business-5.png" alt="Cervejaria Colorado" /></div>
-    <div class="client-logo" style="--h:34px"><img src="assets/business-2.png" alt="Corona" /></div>
-    <div class="client-logo" style="--h:34px"><img src="assets/business-3.png" alt="IVECO" /></div>
-    <div class="client-logo" style="--h:30px"><img src="assets/business-7.png" alt="MedRoom" /></div>
-    <div class="client-logo" style="--h:48px"><img src="assets/business-4.png" alt="New Holland Agriculture" /></div>
-    <div class="client-logo" style="--h:48px"><img src="assets/business-1.png" alt="PUC Minas" /></div>
+    <div class="client-logo" style="--h:37px"><img src="assets/business-6.webp" width="276" height="121" loading="lazy" alt="Ânima Educação" /></div>
+    <div class="client-logo" style="--h:44px"><img src="assets/business-5.webp" width="229" height="150" loading="lazy" alt="Cervejaria Colorado" /></div>
+    <div class="client-logo" style="--h:34px"><img src="assets/business-2.webp" width="275" height="150" loading="lazy" alt="Corona" /></div>
+    <div class="client-logo" style="--h:34px"><img src="assets/business-3.webp" width="262" height="150" loading="lazy" alt="IVECO" /></div>
+    <div class="client-logo" style="--h:30px"><img src="assets/business-7.webp" width="645" height="150" loading="lazy" alt="MedRoom" /></div>
+    <div class="client-logo" style="--h:48px"><img src="assets/business-4.webp" width="211" height="150" loading="lazy" alt="New Holland Agriculture" /></div>
+    <div class="client-logo" style="--h:48px"><img src="assets/business-1.webp" width="177" height="150" loading="lazy" alt="PUC Minas" /></div>
   </div>
 </section>
 
@@ -619,7 +622,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     var LBL={en:['Angry','Serious','Confident','Happy','In love'],es:['Enojado','Serio','Seguro','Feliz','Enamorado']};
     function lbl(j){var l=(document.documentElement.lang||'pt').slice(0,2);return (LBL[l]||[])[j]||M[j][1]}
     var curs=moods.querySelectorAll('.av-cur'),pips=moods.querySelector('.av-pips'),row=moods.querySelector('.av-b-row'),lab=moods.querySelector('.av-b-lab'),tr=moods.querySelector('.av-d-track'),kn=moods.querySelector('.av-d-knob'),fill=moods.querySelector('.av-d-fill');
-    M.forEach(function(m,j){pips.appendChild(document.createElement('i'));var b=document.createElement('button');b.type='button';b.className='av-slot px-notch';b.setAttribute('aria-label',lbl(j));b.innerHTML='<img src="assets/avatar/'+m[2]+'.png" alt="">';b.onclick=function(){go(j)};b.onmouseenter=function(){lab.textContent=lbl(j)};b.onmouseleave=function(){lab.textContent=lbl(idx)};row.appendChild(b);if(j&&j<N-1){var s=document.createElement('div');s.className='av-d-stop';s.style.left=(j/(N-1)*100)+'%';tr.insertBefore(s,kn)}});
+    M.forEach(function(m,j){pips.appendChild(document.createElement('i'));var b=document.createElement('button');b.type='button';b.className='av-slot px-notch';b.setAttribute('aria-label',lbl(j));b.innerHTML='<img src="assets/avatar/'+m[2]+'-s.webp" width="120" height="160" alt="">';b.onclick=function(){go(j)};b.onmouseenter=function(){lab.textContent=lbl(j)};b.onmouseleave=function(){lab.textContent=lbl(idx)};row.appendChild(b);if(j&&j<N-1){var s=document.createElement('div');s.className='av-d-stop';s.style.left=(j/(N-1)*100)+'%';tr.insertBefore(s,kn)}});
     function pos(p){kn.style.left=p*100+'%';fill.style.width=p*100+'%'}
     function go(j){setMood(keys[(j+N)%N])}
     window.__avNext=function(){go(idx+1)};

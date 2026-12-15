@@ -17,8 +17,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12,600;12,700&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles/portfolio-v2.css?v=28" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12,600;12,700&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12,600;12,700&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="../styles/portfolio-v2.css?v=29" />
   <style>
     /* ===== Case · MedRoom Anamnesis — minimalista, guiado por imagem ===== */
     body { background: var(--bg); }
@@ -151,7 +152,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cz-start { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .cz-start img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); }
     .cz-refs2 { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    .cz-refs2 img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-soft); }
+    .cz-refs2 img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-soft); }
     .cz-ui { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     .cz-ui figure, .cz-ui-one { margin: 0; }
     .cz-ui img, .cz-ui-one img { display: block; width: 100%; height: auto; }
@@ -204,7 +205,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section class="cz" aria-label="Tela final">
     <figure class="cz-full" style="margin-top:0">
-      <picture><source media="(max-width: 600px)" srcset="../assets/cases/personagens/capa-m.webp" width="1700" height="930" /><img src="../assets/cases/personagens/capa.webp" width="2000" height="1120" alt="Tela de criação de personagem com os componentes destacados: barra de grupos no topo, tipo de corpo e idade à esquerda, estatura e volumes à direita e a barra de girar e visões embaixo, sobre o paciente virtual no novo consultório." /></picture>
+      <picture><source media="(max-width: 600px)" srcset="../assets/cases/personagens/capa-m.webp" width="1700" height="930" /><img src="../assets/cases/personagens/capa.webp" width="2000" height="1120" alt="Tela de criação de personagem com os componentes destacados: barra de grupos no topo, tipo de corpo e idade à esquerda, estatura e volumes à direita e a barra de girar e visões embaixo, sobre o paciente virtual no novo consultório." fetchpriority="high" /></picture>
     </figure>
     <dl class="cz-meta">
       <div><dt>Papel</dt><dd>Product Designer</dd></div>
@@ -225,9 +226,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="body">A equipe 3D já tinha um esboço da tela e do cenário. Meu trabalho foi desenhar a interface de personalização dos personagens, seguindo os componentes que o produto já usa.</p>
     </div>
     <div class="cz-start">
-      <img src="../assets/cases/personagens/inicio-interface.webp" alt="Protótipo inicial da equipe 3D: personagem cinza com botões Tipo1, Tipo2, Gênero, Corpo e Cabeça." loading="lazy" />
-      <img src="../assets/cases/personagens/inicio-personagem.webp" alt="Personagem de corpo inteiro no consultório antigo, sem interface." loading="lazy" />
-      <img src="../assets/cases/personagens/inicio-prototipo.webp" alt="Protótipo da equipe 3D: personagem no consultório antigo com controles de posição, zoom e rotação." loading="lazy" />
+      <img width="1603" height="901" decoding="async" src="../assets/cases/personagens/inicio-interface.webp" alt="Protótipo inicial da equipe 3D: personagem cinza com botões Tipo1, Tipo2, Gênero, Corpo e Cabeça." loading="lazy" />
+      <img width="1493" height="837" decoding="async" src="../assets/cases/personagens/inicio-personagem.webp" alt="Personagem de corpo inteiro no consultório antigo, sem interface." loading="lazy" />
+      <img width="1496" height="841" decoding="async" src="../assets/cases/personagens/inicio-prototipo.webp" alt="Protótipo da equipe 3D: personagem no consultório antigo com controles de posição, zoom e rotação." loading="lazy" />
     </div>
     <p class="cz-cap">O ponto de partida da equipe 3D.</p>
   </section>
@@ -243,9 +244,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <li><span class="n">04</span><h3>Entrega</h3><p>Entreguei as telas prontas para receber novas opções.</p></li>
     </ol>
     <div class="cz-refs2">
-      <img src="../assets/cases/personagens/ref-sims.webp" alt="Referência: tela de criação de personagem do The Sims 4." loading="lazy" />
-      <img src="../assets/cases/personagens/ref-fortnite.webp" alt="Referência: tela de personagem do Fortnite, com abas no topo e grade de opções." loading="lazy" />
-      <img src="../assets/cases/personagens/ref-skyrim.webp" alt="Referência: criação de personagem do Skyrim, com abas no topo e controles deslizantes à esquerda." loading="lazy" />
+      <img width="670" height="377" decoding="async" src="../assets/cases/personagens/ref-sims.webp" alt="Referência: tela de criação de personagem do The Sims 4." loading="lazy" />
+      <img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/ref-fortnite.webp" alt="Referência: tela de personagem do Fortnite, com abas no topo e grade de opções." loading="lazy" />
+      <img width="1200" height="588" decoding="async" src="../assets/cases/personagens/ref-skyrim.webp" alt="Referência: criação de personagem do Skyrim, com abas no topo e controles deslizantes à esquerda." loading="lazy" />
     </div>
     <p class="cz-cap">Referências de criação de personagem em jogos.</p>
   </section>
@@ -261,8 +262,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p>A V1 tinha só as opções de corpo e pele, e todas couberam nas laterais da tela. Como já sabíamos que rosto, roupa e outros itens entrariam em breve, deixei desenhada a barra superior. A partir da V2, ela separa as opções em grupos sem mudar a estrutura da tela, o que facilita o desenvolvimento das próximas versões.</p>
       </div>
       <div class="cz-pair">
-        <figure><img src="../assets/cases/personagens/v1-final-corpo.webp" alt="Primeira versão: opções de corpo e pele nas laterais, sem barra superior." loading="lazy" /><figcaption>V1: todas as opções à vista na tela</figcaption></figure>
-        <figure><img src="../assets/cases/personagens/v2-final-corpo.webp" alt="Próxima versão: barra superior com Corpo, Pele e idade, Rosto e Roupa." loading="lazy" /><figcaption>V2: opções agrupadas na barra superior</figcaption></figure>
+        <figure><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v1-final-corpo.webp" alt="Primeira versão: opções de corpo e pele nas laterais, sem barra superior." loading="lazy" /><figcaption>V1: todas as opções à vista na tela</figcaption></figure>
+        <figure><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v2-final-corpo.webp" alt="Próxima versão: barra superior com Corpo, Pele e idade, Rosto e Roupa." loading="lazy" /><figcaption>V2: opções agrupadas na barra superior</figcaption></figure>
       </div>
     </div>
 
@@ -272,8 +273,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p>No protótipo, a câmera era livre: era preciso ir clicando para aproximar até achar um bom enquadramento. Troquei por duas visões fixas: corpo inteiro, para ver proporções e roupa, e rosto em plano médio, o mesmo enquadramento da consulta.</p>
       </div>
       <div class="cz-pair">
-        <figure><img src="../assets/cases/personagens/visao-corpo.webp" alt="Visão de corpo: paciente de corpo inteiro no consultório." loading="lazy" /><figcaption>Corpo</figcaption></figure>
-        <figure><img src="../assets/cases/personagens/visao-rosto.webp" alt="Visão de rosto: paciente em plano médio, como aparece na consulta." loading="lazy" /><figcaption>Rosto</figcaption></figure>
+        <figure><img width="1600" height="900" decoding="async" src="../assets/cases/personagens/visao-corpo.webp" alt="Visão de corpo: paciente de corpo inteiro no consultório." loading="lazy" /><figcaption>Corpo</figcaption></figure>
+        <figure><img width="1600" height="900" decoding="async" src="../assets/cases/personagens/visao-rosto.webp" alt="Visão de rosto: paciente em plano médio, como aparece na consulta." loading="lazy" /><figcaption>Rosto</figcaption></figure>
       </div>
     </div>
 
@@ -336,7 +337,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <h2 id="s4">Resultado</h2>
       <p class="body">Os professores passam a criar os próprios pacientes para novos casos, que aparecem no <a class="tl" href="anamnesis-consultorio.html">novo consultório</a>. A V1 começa com corpo e pele, e a V2 está pronta para receber outras opções.</p>
     </div>
-    <figure class="cz-full"><img src="../assets/cases/personagens/v2-final-rosto.webp" alt="V2, visão de rosto: paciente em plano médio, com a barra superior." loading="lazy" /><figcaption class="cz-cap">V2, visão de rosto, com a barra superior.</figcaption></figure>
+    <figure class="cz-full"><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v2-final-rosto.webp" alt="V2, visão de rosto: paciente em plano médio, com a barra superior." loading="lazy" /><figcaption class="cz-cap">V2, visão de rosto, com a barra superior.</figcaption></figure>
   </section>
 
   <nav class="cz cz-end" aria-label="Navegação entre páginas">
