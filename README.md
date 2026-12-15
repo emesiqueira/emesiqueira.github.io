@@ -1,45 +1,41 @@
-# emesiqueira.github.io
-
-<p>
-  <a name="stack"><img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5"></a>
-  <a name="stack"><img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3"></a>
-  <a name="stack"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"></a>
-  <a name="stack"><img src="https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-  <a name="stack"><img src="https://img.shields.io/badge/Lighthouse-SEO%20100-0CCE6B?logo=lighthouse&logoColor=white" alt="Lighthouse SEO 100"></a>
+<p align="center">
+  <a href="https://emesiqueira.github.io"><img src="assets/banner.svg" width="100%" alt="Emerson Siqueira, Product Designer and UX/UI"></a>
 </p>
 
-Portfólio pessoal de Emerson Siqueira, Product Designer. Reúne estudos de caso de projetos de UX/UI, a trajetória profissional e o currículo em três idiomas. O design e o código foram feitos por ele.
+<p align="center">
+  <a href="https://emesiqueira.github.io"><img src="https://img.shields.io/badge/Portfolio-141318?style=for-the-badge&logo=googlechrome&logoColor=7EE0A0" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/emesiqueira"><img src="https://img.shields.io/badge/LinkedIn-141318?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0I5QTZFNiIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NSAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTN6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6TTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMHoiLz48L3N2Zz4=" alt="LinkedIn"></a>
+  <a href="https://www.behance.net/emesiqueira"><img src="https://img.shields.io/badge/Behance-141318?style=for-the-badge&logo=behance&logoColor=E8694A" alt="Behance"></a>
+  <a href="mailto:emersonsiqueira@live.com"><img src="https://img.shields.io/badge/Email-141318?style=for-the-badge&logo=maildotru&logoColor=F4D35E" alt="Email"></a>
+</p>
 
-🔗 **[emesiqueira.github.io](https://emesiqueira.github.io)**
+<br>
 
-## Stack
+I'm a Product Designer working in UX/UI since 2019, on products for education, healthcare, government and advertising.
 
-HTML, CSS e JavaScript puros, sem frameworks, publicado no GitHub Pages. Uso acompanhado com Google Analytics (via Tag Manager) e Hotjar, e desempenho auditado com Lighthouse.
+Here on GitHub you'll find the code for my portfolio, which I designed and built myself, and my front-end studies.
 
-- Avatar interativo com cinco expressões
-- Site e currículo em português, inglês e espanhol
-- Currículo em PDF preparado para leitura por ATS
+<br>
 
-## Desempenho
+<p align="center">
+  <a name="tools"><img src="https://skillicons.dev/icons?i=figma,ps,notion,html,css,js,git,github,vscode&theme=dark" width="340" alt="Figma, Photoshop, Notion, HTML, CSS, JavaScript, Git, GitHub and VS Code"></a>
+</p>
 
-Lighthouse, notas de 0 a 100. **De 90 a 100 é bom.**
+<br>
 
-| Página | Desempenho<br>celular / computador | Acessibilidade | Boas práticas | SEO |
-|---|:---:|:---:|:---:|:---:|
-| Principal | 89 / 100 | 96 | 96 | 100 |
-| Consultório virtual | 97 / 100 | 100 | 96 | 100 |
-| Criação de personagens | 95 / 100 | 100 | 96 | 100 |
-
-CLS 0 em todas as páginas. No celular da página principal, o LCP é puxado pela animação de entrada do avatar.
-
-**Otimizações:** imagens em WebP no tamanho de exibição, `width`/`height` definidos, `loading="lazy"` fora da primeira tela, `fetchpriority="high"` na imagem principal e fontes sem bloquear a renderização. Na página principal, o peso caiu de 9,5 MB para 0,7 MB, e o desempenho no celular subiu de 48 para 89.
-
-**Acessibilidade:** contraste WCAG 2.2 AA, landmark `main`, texto alternativo e suporte a `prefers-reduced-motion`.
-
-## Contato
-
-[LinkedIn](https://www.linkedin.com/in/emesiqueira) · [Behance](https://www.behance.net/emesiqueira) · emersonsiqueira@live.com
-
----
-
-© 2026 Emerson Siqueira. Todos os direitos reservados.
+```text
+┌────────────────────────────────────────────────┐
+│ o o o                                          │
+├────────────────────────────────────────────────┤
+│                                                │
+│    _        _ _                      _    _    │
+│   | |_  ___| | |___  __ __ _____ _ _| |__| |   │
+│   | ' \/ -_) | / _ \ \ V  V / _ \ '_| / _` |   │
+│   |_||_\___|_|_\___/  \_/\_/\___/_| |_\__,_|   │
+│                                                │
+│   ┌──────────┐  ┌──────────┐  ┌──────────┐     │
+│   │ research │  │  design  │  │   code   │     │
+│   └──────────┘  └──────────┘  └──────────┘     │
+│                                 [ say hi → ]   │
+└────────────────────────────────────────────────┘
+```
