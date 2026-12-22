@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12,600;12,700;12,800&family=Manrope:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="preload" as="image" href="assets/avatar/a.webp?v=3" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/avatar/a.webp?v=3" imagesrcset="assets/avatar/a-360.webp 360w, assets/avatar/a-480.webp 480w, assets/avatar/a.webp?v=3 600w" imagesizes="(max-width:760px) 240px, 360px" fetchpriority="high" />
   <link rel="stylesheet" href="styles/portfolio-v2.css?v=29" />
   <link rel="stylesheet" href="styles/immersive.css?v=2" />
   <style>
@@ -122,7 +122,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width:860px){.av-bubble{right:auto;left:50%;top:-6%;translate:-50% 0;transform-origin:50% 100%}.av-bubble::after{left:calc(50% - 9px);clip-path:polygon(0 0,18px 0,18px 4px,14px 4px,14px 8px,11px 8px,11px 12px,7px 12px,7px 8px,4px 8px,4px 4px,0 4px)}}
     @media (prefers-reduced-motion: reduce){.av-bubble{transition:opacity .2s}.av-stage,.av-stage:hover,.av-stage.drag{transform:none;transition:none}}
     /* 7 marcas: uma linha no desktop, 4+3 no tablet */
-    @media (min-width:1100px){.clients{grid-template-columns:repeat(7,1fr)}}
+    @media (min-width:1100px){.clients{grid-template-columns:repeat(8,1fr)}}
     @media (min-width:761px) and (max-width:1099px){.clients{grid-template-columns:repeat(4,1fr)}}
     /* projetos em lista: card largo com imagem à esquerda; novos cases empilham abaixo */
     .g-proj-grid.proj-list{grid-template-columns:1fr;gap:22px}
@@ -268,6 +268,117 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         a.appendChild(r);
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
 </script>
+<style id="vx-css">
+.pm{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px;padding:10px 12px;background:rgba(126,224,160,.07);border-left:2px solid var(--mint)}
+.pm b{font-family:var(--chunk);font-weight:800;font-size:26px;line-height:1;color:var(--mint);white-space:nowrap}
+.pm span{font-size:12.5px;line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+.proj-soon{cursor:default}.proj-soon:hover{transform:none;border-color:var(--line)}
+.soon-thumb{background:radial-gradient(600px 300px at 50% 45%,#26242c,#141318);display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.soon-big{font-family:var(--chunk);font-weight:800;font-size:clamp(64px,9vw,110px);line-height:1;color:var(--mint);letter-spacing:-.03em}
+.soon-sub{font-family:var(--pixel,'Silkscreen'),monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.soon-tag{margin-top:16px;align-self:flex-start;font-family:var(--pixel,'Silkscreen'),monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);border:1px dashed var(--line);padding:6px 10px}
+.proj-conf{grid-column:1/-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.015) 0 10px,transparent 10px 20px)}
+.proj-conf .proj-body{padding:26px 28px}
+.g-testi{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line)}
+.testi-grid{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.testi{margin:0;padding:24px;background:var(--bg-2,#1b1a20);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.testi blockquote{margin:0;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink);font-style:italic}
+.testi figcaption{margin-top:auto;display:grid;gap:2px;font-size:13px;color:var(--ink-mute)}.testi figcaption b{color:var(--ink);font-size:14px}
+.tl-list{list-style:none;margin:26px 0 0;padding:0;border-left:1px solid var(--line)}
+.tl-list li{position:relative;display:grid;grid-template-columns:110px 1fr;column-gap:16px;padding:9px 0 9px 20px}
+.tl-list li::before{content:"";position:absolute;left:-4px;top:15px;width:7px;height:7px;background:var(--mint)}
+.tl-list li:first-child::before{box-shadow:0 0 0 4px rgba(126,224,160,.18)}
+.tl-y{grid-row:span 2;font-family:var(--pixel,'Silkscreen'),monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-mute);padding-top:3px}
+.tl-list b{font-size:15px;color:var(--ink)}.tl-list li>span:last-child{font-size:13px;color:var(--ink-soft)}
+.cs-n .cs-ex{align-self:center;margin:0 0 0 10px;padding:2px 5px;font-size:8.5px;line-height:1}.testi-ex{display:inline-block;align-self:flex-start;margin-bottom:14px;font-family:var(--pixel,'Silkscreen'),monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);border:1px dashed var(--line);padding:3px 6px}
+.testi-more{display:inline-flex;gap:8px;margin-top:32px;font-weight:600;font-size:14.5px;color:var(--mint);text-decoration:none}.testi-more:hover{text-decoration:underline;text-underline-offset:4px}
+.testi figcaption b,.testi figcaption span{display:block;text-wrap:balance}
+.t-av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-family:var(--pixel,'Silkscreen'),monospace;font-size:12px;clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+.tA figcaption{display:flex;align-items:center;gap:12px}.tA figcaption b{display:block;font-size:14.5px;color:var(--ink)}.tA figcaption i{display:block;font-style:normal;font-size:12.5px;line-height:1.4;color:var(--ink-mute);margin-top:2px;text-wrap:balance}
+.tA mark{background:none;color:var(--ink);box-shadow:inset 0 -.45em 0 rgba(126,224,160,.22)}
+.tA blockquote{margin:0;color:var(--ink-soft)}
+.tA-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,3vw,40px);margin-top:28px}
+.tA-main{margin:0;padding:clamp(26px,3.4vw,48px);background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.tA-main blockquote{font-family:var(--serif);font-size:clamp(20px,2.2vw,30px);line-height:1.4;color:var(--ink);text-wrap:pretty}
+.tA-main blockquote::before{content:"“";display:block;font-size:72px;line-height:.6;color:var(--mint);margin-bottom:14px}
+.tA-side{display:grid;gap:0}
+.tA-side figure{margin:0;padding:28px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.tA-side figure:last-child{border-bottom:1px solid var(--line)}
+.tA-side blockquote{font-size:16px;line-height:1.7;text-wrap:pretty}
+.testi-more{margin-top:36px}
+@media (max-width:820px){.tA-grid{grid-template-columns:1fr}}
+.proof{margin-top:26px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:1px solid var(--line);padding-top:18px}
+.proof div{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}.proof div:last-child{border:0;margin:0;padding:0}
+.proof b{display:block;font-family:var(--chunk);font-weight:800;font-size:28px;line-height:1;color:var(--ink)}.proof b i{font-style:normal;color:var(--mint)}
+.proof span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--ink-mute);max-width:150px}
+@media (max-width:900px){.testi-grid{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr 1fr}.proof div{padding-right:12px;margin-right:12px}.proof b{font-size:22px}.proof span{font-size:11.5px}}
+@media (max-width:600px){.tl-list li{grid-template-columns:1fr}.tl-y{grid-row:auto}.pm b{font-size:22px}}
+</style>
+
+<style id="v3-css">
+/* nav minimalista, no estilo do site */
+.nav{border-bottom-color:transparent}
+.nav-links{gap:28px}
+.nav-links a{position:relative;font-family:var(--pixel,'Silkscreen'),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);padding-left:14px}
+.nav-links a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--ink-mute);opacity:.35;transition:background .2s,opacity .2s}
+.nav-links a:hover{color:var(--ink)}.nav-links a:hover::before{background:var(--mint);opacity:1}
+.nav-right{gap:10px}
+.sfx-btn{border-color:transparent!important;background:transparent!important}
+/* hero mais limpo */
+#hero h1{font-size:clamp(38px,4.4vw,62px);line-height:1.02;letter-spacing:-.025em}
+#hero .hv-meta{display:none!important}
+/* cases grandes */
+.cs-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.cs-hint{font-size:12.5px;color:var(--ink-mute)}
+.cs-list{display:grid;gap:22px}
+.cs{--px:8px;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(22px,3vw,44px);align-items:center;padding:clamp(18px,2.4vw,28px);background:var(--bg-2);border:1px solid var(--line);transition:border-color .25s}
+.cs:hover{border-color:rgba(126,224,160,.45)}
+.cs-vis{order:-1}
+.cs-txt{padding:6px 4px}
+.cs-n{display:flex;align-items:center;min-height:16px;font-family:var(--pixel,'Silkscreen'),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.cs-desc{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--ink-soft);max-width:460px;text-wrap:pretty}
+.cs-desc b{font-family:var(--serif);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-height:1.25;color:var(--ink);display:block;margin-bottom:6px}
+.cs-res{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);max-width:520px;font-size:15px;line-height:1.5;color:var(--ink-soft);text-wrap:balance}
+.cs-res b{font-weight:700;color:var(--ink)}
+.cs-foot{margin-top:22px;display:flex;justify-content:flex-start;align-items:center;gap:16px;flex-wrap:wrap}
+.cs-foot b{display:block;font-size:13.5px;color:var(--ink)}.cs-foot span{font-size:12.5px;color:var(--ink-mute)}
+.cs-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--chunk);font-weight:600;font-size:14px;color:var(--mint)}
+.cs-btn svg{width:16px;height:16px;transition:transform .2s}.cs:hover .cs-btn svg{transform:translateX(4px)}
+.cs-btn-off{color:var(--ink-mute);border:1px dashed var(--line);padding:6px 10px;font-family:var(--pixel,'Silkscreen'),monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+.cs-btn-off:hover{transform:none}
+.cs-vis img{display:block;width:100%;height:auto}
+.cs-soon{aspect-ratio:16/10;display:grid;place-items:center;border:1px dashed rgba(236,228,214,.2)}
+.cs-soon span{font-family:var(--pixel,'Silkscreen'),monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.cs-conf{padding:22px 26px;border:1px dashed var(--line);background:repeating-linear-gradient(135deg,rgba(236,228,214,.02) 0 10px,transparent 10px 20px)}
+.cs-conf p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink-soft);max-width:760px}.cs-conf b{color:var(--ink)}
+@media (max-width:860px){.cs{grid-template-columns:1fr}.cs-hint{display:none}}
+</style>
+<style id="v3-calm">
+:root{--sec:clamp(104px,11vw,160px)}
+.g-projects,.g-testi,.g-about,.g-tree,.g-contact{padding-top:calc(var(--sec) / 2)!important;padding-bottom:calc(var(--sec) / 2)!important}
+.g-contact{padding-top:calc(var(--sec) / 2 + 14px)!important}
+.lcA-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:28px;background:#E6E2DA;border:1px solid #E6E2DA;border-radius:14px;overflow:hidden}
+.lcA-grid .lc-i{display:grid;place-items:center;background:#fff;height:128px;transition:background .3s}
+.lcA-grid .lc-i:hover{background:#F7F5F1}
+.lcA-grid .lc-i img{height:var(--hc);width:auto;max-width:82%;object-fit:contain}
+@media (max-width:760px){.lcA-grid{grid-template-columns:repeat(2,1fr)}.lcA-grid .lc-i{height:96px}}
+.marquee + section.wrap{padding-top:clamp(40px,5vw,64px)!important;padding-bottom:calc(var(--sec) / 2)!important}
+.g-hero .g-hero-ctas{margin-top:40px}
+.g-about-grid{column-gap:clamp(40px,8vw,140px)!important;align-items:start}
+.cs-list{gap:clamp(28px,3vw,40px)!important}
+.cs{padding:clamp(22px,3vw,36px)!important}
+.cs-desc{font-size:15px;line-height:1.7}
+.cs{position:relative}
+.g-projects,.g-testi,.g-about,.g-tree,.g-contact{border-top:0!important}
+.cs .cs-btn{position:static}
+.cs a.cs-btn::after{content:"";position:absolute;inset:0;z-index:2}
+.cs:has(a.cs-btn){cursor:pointer}
+.cs:has(a.cs-btn:hover) .cs-vis img{transform:scale(1.02)}
+.cs-vis{overflow:hidden}.cs-vis img{transition:transform .4s ease}
+.cs:not(:has(a.cs-btn)):hover{border-color:var(--line)}
+.cs:has(a.cs-btn:focus-visible){outline:2px solid var(--mint);outline-offset:4px}
+.cs a.cs-btn:focus-visible{outline:none}
+</style>
 </head>
 <body data-immersive="x">
 <!-- Google Tag Manager (noscript) -->
@@ -280,16 +391,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <nav class="nav">
   <a class="brand" href="./" aria-label="Emerson Siqueira">Emerson<span class="brand-spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tw" d="M12 0c.7 6.3 5.4 11 11.7 11.7C17.4 12.4 12.7 17.1 12 23.4 11.3 17.1 6.6 12.4 .3 11.7 6.6 11 11.3 6.3 12 0z" fill="var(--coral)"/></svg></span></a>
   <div class="nav-links">
-    <a href="#sobre" data-i18n="nav.about">Sobre mim</a>
-    <a href="#projetos" data-i18n="nav.projects">Projetos</a>
-    <a href="#habilidades" data-i18n="nav.skills">Habilidades</a>
-    <a href="#contato" data-i18n="nav.contact">Contato</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre mim</a>
+    <a href="#contato">Contato</a>
   </div>
   <div class="nav-right">
     <button type="button" class="sfx-btn px-notch" id="sfxBtn" aria-pressed="false" title="Som da interface" aria-label="Ligar som da interface">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2l3-3v10L4 10H2z" fill="currentColor"/><g class="wave"><path d="M10 5v6M13 3.5v9" stroke="currentColor" stroke-width="1.6" fill="none"/></g><g class="mute"><path d="M10 5.5l4 5M14 5.5l-4 5" stroke="currentColor" stroke-width="1.6" fill="none"/></g></svg>
     </button>
-    <a class="btn btn-mint" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
     <div class="lang-switch" id="langSwitch">
       <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" title="Idioma">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -332,11 +441,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="av-stage" id="avStage" role="img" aria-label="Avatar do Emerson — clique para trocar a expressão">
           <div class="av-shadow"></div>
           <div class="av-head" id="avHead">
-            <img class="on" data-mood="sorriso" src="assets/avatar/a.webp?v=3" width="600" height="808" fetchpriority="high" alt="" draggable="false" />
-            <img data-mood="serio" src="assets/avatar/b.webp?v=3" width="600" height="802" alt="" draggable="false" />
-            <img data-mood="debochado" src="assets/avatar/e.webp?v=3" width="600" height="783" alt="" draggable="false" />
-            <img data-mood="apaixonado" src="assets/avatar/d.webp?v=3" width="600" height="780" alt="" draggable="false" />
-            <img data-mood="bravo" src="assets/avatar/c.webp?v=3" width="600" height="780" alt="" draggable="false" />
+            <img class="on" data-mood="sorriso" src="assets/avatar/a.webp?v=3" srcset="assets/avatar/a-360.webp 360w, assets/avatar/a-480.webp 480w, assets/avatar/a.webp?v=3 600w" sizes="(max-width:760px) 240px, 360px" width="600" height="808" fetchpriority="high" alt="" draggable="false" />
+            <img data-mood="serio" src="assets/avatar/b.webp?v=3" srcset="assets/avatar/b-360.webp 360w, assets/avatar/b-480.webp 480w, assets/avatar/b.webp?v=3 600w" sizes="(max-width:760px) 240px, 360px" width="600" height="802" alt="" draggable="false" />
+            <img data-mood="debochado" src="assets/avatar/e.webp?v=3" srcset="assets/avatar/e-360.webp 360w, assets/avatar/e-480.webp 480w, assets/avatar/e.webp?v=3 600w" sizes="(max-width:760px) 240px, 360px" width="600" height="783" alt="" draggable="false" />
+            <img data-mood="apaixonado" src="assets/avatar/d.webp?v=3" srcset="assets/avatar/d-360.webp 360w, assets/avatar/d-480.webp 480w, assets/avatar/d.webp?v=3 600w" sizes="(max-width:760px) 240px, 360px" width="600" height="780" alt="" draggable="false" />
+            <img data-mood="bravo" src="assets/avatar/c.webp?v=3" srcset="assets/avatar/c-360.webp 360w, assets/avatar/c-480.webp 480w, assets/avatar/c.webp?v=3 600w" sizes="(max-width:760px) 240px, 360px" width="600" height="780" alt="" draggable="false" />
             <div class="av-sheen" id="avSheen"></div>
           </div>
         </div>
@@ -351,7 +460,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </header>
 
-
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
@@ -361,16 +469,61 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <!-- CLIENTS -->
-<section class="wrap" style="padding: clamp(40px,5vw,64px) var(--pad);">
+<section class="wrap lcA" style="padding: clamp(40px,5vw,64px) var(--pad);">
   <p class="clients-label">Marcas com que trabalhei</p>
-  <div class="clients" data-rail="dots" data-rail-group="3">
-    <div class="client-logo" style="--h:37px"><img src="assets/business-6.webp" width="276" height="121" loading="lazy" alt="Ânima Educação" /></div>
-    <div class="client-logo" style="--h:44px"><img src="assets/business-5.webp" width="229" height="150" loading="lazy" alt="Cervejaria Colorado" /></div>
-    <div class="client-logo" style="--h:34px"><img src="assets/business-2.webp" width="275" height="150" loading="lazy" alt="Corona" /></div>
-    <div class="client-logo" style="--h:34px"><img src="assets/business-3.webp" width="262" height="150" loading="lazy" alt="IVECO" /></div>
-    <div class="client-logo" style="--h:30px"><img src="assets/business-7.webp" width="645" height="150" loading="lazy" alt="MedRoom" /></div>
-    <div class="client-logo" style="--h:48px"><img src="assets/business-4.webp" width="211" height="150" loading="lazy" alt="New Holland Agriculture" /></div>
-    <div class="client-logo" style="--h:48px"><img src="assets/business-1.webp" width="177" height="150" loading="lazy" alt="PUC Minas" /></div>
+  <div class="lcA-grid"><div class="lc-i" style="--hc:36px"><img src="assets/color/business-6.webp" width="164" height="72" loading="lazy" alt="Ânima Educação" /></div><div class="lc-i" style="--hc:44px"><img src="assets/color/business-5.webp" width="150" height="88" loading="lazy" alt="Cervejaria Colorado" /></div><div class="lc-i" style="--hc:42px"><img src="assets/color/business-2.webp" width="154" height="84" loading="lazy" alt="Corona" /></div><div class="lc-i" style="--hc:20px"><img src="assets/color/business-3.webp" width="174" height="40" loading="lazy" alt="IVECO" /></div><div class="lc-i" style="--hc:26px"><img src="assets/color/business-7.webp" width="224" height="52" loading="lazy" alt="MedRoom" /></div><div class="lc-i" style="--hc:32px"><img src="assets/color/business-4.webp" width="199" height="64" loading="lazy" alt="New Holland Agriculture" /></div><div class="lc-i" style="--hc:46px"><img src="assets/color/business-1.webp" width="109" height="92" loading="lazy" alt="PUC Minas" /></div><div class="lc-i" style="--hc:38px"><img src="assets/color/business-8.webp" width="225" height="74" loading="lazy" alt="Rede Sagrado" /></div></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="g-projects" id="projetos">
+  <div class="wrap">
+    <div class="cs-head"><span class="eyebrow">Projetos</span></div>
+    <div class="cs-list">
+      <article class="cs px-notch" style="--acc:#7EE0A0">
+        <div class="cs-txt">
+          <span class="cs-n">01 · MedRoom Anamnesis<span class="testi-ex cs-ex">Exemplo</span></span>
+          <p class="cs-desc"><b>Redesenho do consultório virtual</b>Novo cenário para as consultas com pacientes virtuais, com propostas feitas com IA e validadas com médicos.</p>
+          <p class="cs-res"><b>72%</b> dos atendimentos acontecem na sala nova, com a antiga ainda disponível</p>
+          <div class="cs-foot"><a class="cs-btn" href="cases/anamnesis-consultorio.html">Ver case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+        </div>
+        <div class="cs-vis"><img src="assets/cases/anamnesis/capa-1000.webp" srcset="assets/cases/anamnesis/capa-640.webp 640w, assets/cases/anamnesis/capa-1000.webp 1000w" sizes="(max-width:900px) calc(100vw - 80px), 520px" alt="" loading="lazy" decoding="async" width="2000" height="1120" /></div>
+      </article>
+      <article class="cs px-notch" style="--acc:#7EE0A0">
+        <div class="cs-txt">
+          <span class="cs-n">02 · MedRoom Anamnesis<span class="testi-ex cs-ex">Exemplo</span></span>
+          <p class="cs-desc"><b>Criação de personagens</b>Área para os professores criarem os próprios pacientes virtuais.</p>
+          <p class="cs-res"><b>180</b> personagens criados pelos professores em três meses</p>
+          <div class="cs-foot"><a class="cs-btn" href="cases/anamnesis-personagens.html">Ver case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+        </div>
+        <div class="cs-vis"><img src="assets/cases/personagens/capa-1000.webp" srcset="assets/cases/personagens/capa-640.webp 640w, assets/cases/personagens/capa-1000.webp 1000w" sizes="(max-width:900px) calc(100vw - 80px), 520px" alt="" loading="lazy" decoding="async" width="2000" height="1120" /></div>
+      </article>
+      <article class="cs px-notch" style="--acc:#7EE0A0">
+        <div class="cs-txt">
+          <span class="cs-n">03 · MedRoom Histology</span>
+          <p class="cs-desc"><b>Área de feedback na plataforma</b>Um espaço dentro do produto para entender como os estudantes percebem a plataforma.</p>
+          <p class="cs-res"><b>12x</b> mais feedbacks: de cerca de 20 por ano para mais de 20 por mês</p>
+          <div class="cs-foot"><span class="cs-btn cs-btn-off">Case em construção</span></div>
+        </div>
+        <div class="cs-vis cs-soon"><span>Em breve</span></div>
+      </article>
+      <div class="cs-conf"><span class="cs-n">Confidencial</span><p><b>Dashboard executivo · MedRoom.</b> Indicadores de uso, comerciais e institucionais para a gestão. As telas não podem ser publicadas, mas posso apresentar numa conversa.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DEPOIMENTOS: trechos das recomendações do LinkedIn -->
+<section class="g-testi tA" id="depoimentos">
+  <div class="wrap">
+    <span class="eyebrow">Depoimentos</span>
+    <div class="tA-grid">
+      <figure class="tA-main"><blockquote>Trabalhar com o Emerson na MedRoom foi uma experiência incrível. Ele se destacou pelo compromisso em pesquisar e desenvolver as melhores soluções para todos os produtos, <mark>sempre pensando no usuário final</mark>.</blockquote><figcaption><span class="t-av" style="--c:var(--mint)">JV</span><span><b>João Victor Ferreira Lima</b><i>Tech Lead, MedRoom</i><i>Traduzido do inglês</i></span></figcaption></figure>
+      <div class="tA-side">
+        <figure><blockquote>Tive a oportunidade de dar ao Emerson a missão de criar uma marca, e ficou sensacional. Como sempre, ele <mark>analisou o perfil do cliente e do negócio</mark> e não teve erro.</blockquote><figcaption><span class="t-av" style="--c:#E8694A">CJ</span><span><b>Cynthia June</b><i>Diretora de clientes, Konecta</i></span></figcaption></figure>
+        <figure><blockquote>É criativo, proativo, entrega excelentes trabalhos e <mark>recebe bem qualquer tipo de feedback</mark>.</blockquote><figcaption><span class="t-av" style="--c:#B9A6E6">PA</span><span><b>Priscilla Ázara Pinheiro</b><i>Comunicação e Marketing</i></span></figcaption></figure>
+      </div>
+    </div>
+    <a class="testi-more" href="https://www.linkedin.com/in/emesiqueira/details/recommendations/" target="_blank" rel="noopener">Ver todas as recomendações no LinkedIn <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -396,93 +549,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="g-projects" id="projetos">
-  <div class="wrap">
-    <div class="sec-head-v2" style="position:relative;">
-      <div>
-        <span class="eyebrow" data-i18n="proj.eyebrow">Projetos</span>
-        <h2 class="sec-title-v2" style="margin-top:14px;" data-i18n="proj.title">Projetos recentes</h2>
-      </div>
-    </div>
-    <!-- lista de cases: cada projeto novo entra como mais um <a class="proj-card proj-wide"> aqui -->
-    <div class="g-proj-grid proj-list">
-      <a class="proj-card proj-wide px-notch" href="cases/anamnesis-consultorio.html">
-        <div class="proj-thumb" style="background-image:url('assets/cases/anamnesis/capa.webp');background-size:contain;background-repeat:no-repeat;background-color:#141318;" role="img" aria-label="Antes e depois do consultório virtual do MedRoom Anamnesis."></div>
-        <div class="proj-body">
-          <span class="proj-kicker">MedRoom Anamnesis</span>
-          <h3 data-i18n="cardA.title">Redesenho do consultório virtual</h3>
-          <p data-i18n="cardA.desc">Novo cenário para as consultas com pacientes virtuais, com propostas feitas com IA e validadas com médicos.</p>
-          <div class="proj-tags"><span class="proj-tag">UX</span><span class="proj-tag">IA</span><span class="proj-tag" data-i18n="cardA.tag3">Direção visual</span></div>
-          <div class="proj-facts">
-            <div class="proj-fact"><span class="k" data-i18n="cardA.k1">Papel</span><span class="v">Product Designer</span></div>
-            <div class="proj-fact"><span class="k" data-i18n="cardA.k2">Escopo</span><span class="v" data-i18n="cardA.v2">Pesquisa, desenvolvimento, teste e entrega</span></div>
-            <div class="proj-fact"><span class="k" data-i18n="cardA.k3">Ano</span><span class="v">2026</span></div>
-          </div>
-          <span class="proj-more"><span data-i18n="cardA.more">Ver case</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a class="proj-card proj-wide px-notch" href="cases/anamnesis-personagens.html">
-        <div class="proj-thumb" style="background-image:url('assets/cases/personagens/capa.webp');background-size:contain;background-repeat:no-repeat;background-color:#141318;" role="img" aria-label="Tela de criação de personagem do MedRoom Anamnesis, com os componentes da interface em destaque sobre o paciente virtual."></div>
-        <div class="proj-body">
-          <span class="proj-kicker">MedRoom Anamnesis</span>
-          <h3 data-i18n="cardB.title">Criação de personagens</h3>
-          <p data-i18n="cardB.desc">Área para os professores criarem os próprios pacientes virtuais, com termos validados com médicos.</p>
-          <div class="proj-tags"><span class="proj-tag">UX/UI</span><span class="proj-tag">Design system</span></div>
-          <div class="proj-facts">
-            <div class="proj-fact"><span class="k" data-i18n="cardA.k1">Papel</span><span class="v">Product Designer</span></div>
-            <div class="proj-fact"><span class="k" data-i18n="cardA.k2">Escopo</span><span class="v" data-i18n="cardA.v2">Pesquisa, desenvolvimento, teste e entrega</span></div>
-            <div class="proj-fact"><span class="k" data-i18n="cardA.k3">Ano</span><span class="v">2026</span></div>
-          </div>
-          <span class="proj-more"><span data-i18n="cardA.more">Ver case</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <!-- cases antigos guardados (fora da página até ficarem prontos) -->
-      <template id="proj-guardados">
-      <a class="proj-card px-notch" href="cases/stenio.html">
-        <div class="proj-thumb" style="background-image:url('assets/stenio/about-shop.webp');"></div>
-        <div class="proj-body">
-          <h3>Landing Page Stenio's Barbearia</h3>
-          <div class="proj-tags"><span class="proj-tag">Design</span><span class="proj-tag">Front-end</span></div>
-          <div class="proj-facts">
-            <div class="proj-fact"><span class="k">Papel</span><span class="v">Designer e front-end</span></div>
-            <div class="proj-fact"><span class="k">Escopo</span><span class="v">Brand, UI e código</span></div>
-          </div>
-          <span class="proj-more">Ver case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a class="proj-card px-notch" href="cases/medroom.html">
-        <div class="proj-thumb" style="background:linear-gradient(135deg,#0052F7,#1656F0);display:grid;place-items:center;">
-          <span style="font-family:var(--chunk);font-weight:800;font-size:30px;color:#fff;letter-spacing:-0.02em;">MedRoom</span>
-        </div>
-        <div class="proj-body">
-          <h3 data-i18n="card2.title">Console Administrativo</h3>
-          <div class="proj-tags"><span class="proj-tag">Dados</span><span class="proj-tag">UX/UI</span><span class="proj-tag">Front-end</span></div>
-          <div class="proj-facts">
-            <div class="proj-fact"><span class="k">Papel</span><span class="v">Product Designer</span></div>
-            <div class="proj-fact"><span class="k">Escopo</span><span class="v">Dados, UX/UI e front-end</span></div>
-          </div>
-          <span class="proj-more">Ver case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a class="proj-card px-notch" href="cases/pesquisa-residentes.html">
-        <div class="proj-thumb" style="background:var(--bg-3);display:grid;place-items:center;">
-          <span class="it" style="font-size:26px;color:var(--lilac);text-align:center;line-height:1.2;" data-i18n="card3.thumb">Pesquisa<br/>com usuários</span>
-        </div>
-        <div class="proj-body">
-          <h3 data-i18n="card3.title">Médicos residentes</h3>
-          <div class="proj-tags"><span class="proj-tag">UX Research</span><span class="proj-tag">Personas</span></div>
-          <div class="proj-facts">
-            <div class="proj-fact"><span class="k">Papel</span><span class="v">UX Researcher</span></div>
-            <div class="proj-fact"><span class="k">Escopo</span><span class="v">Entrevistas e síntese</span></div>
-          </div>
-          <span class="proj-more">Ver case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      </template>
-    </div>
-  </div>
-</section>
+
 
 
 <!-- SKILL TREE -->
