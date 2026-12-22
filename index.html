@@ -105,7 +105,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .av-d-knob{--px:3px;position:absolute;top:2px;width:24px;height:24px;margin-left:-12px;background:var(--ink);transition:left .25s var(--ease)}
     .av-d-track.drag .av-d-knob{transition:none}
     .av-d-ends{display:flex;justify-content:space-between;margin-top:2px;font-size:10px;color:var(--ink-mute)}
-    /* balão "Me clica :)" — aparece no hover do rosto; no celular fica visível até o 1º toque */
+    /* balão com a frase do humor: aparece só depois do 1º clique no avatar */
     /* balão de quadrinho em pixel: cantos em degrau (sombras de 4px) + rabicho em escada apontando pro rosto */
     .av-bubble{position:absolute;right:4px;top:1%;z-index:4;font-family:var(--pixel);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:var(--cream);color:#1a1820;padding:8px 10px;box-shadow:0 -4px 0 0 var(--cream),0 4px 0 0 var(--cream),-4px 0 0 0 var(--cream),4px 0 0 0 var(--cream);opacity:0;transform:translateY(8px) scale(.9);transform-origin:0 100%;transition:opacity .2s var(--ease),transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
     .av-bubble::after{content:"";position:absolute;left:18px;bottom:-16px;width:18px;height:12px;background:var(--cream);clip-path:polygon(6px 0,18px 0,18px 4px,12px 4px,12px 8px,6px 8px,6px 12px,0 12px,0 8px,3px 8px,3px 4px,6px 4px)}
@@ -120,6 +120,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (hover:none){.g-portrait-wrap:not(.av-clicked) .av-bubble{opacity:1;transform:none}}
     /* celular: o rosto fica no topo e centralizado, então o balão vai acima dele, centralizado */
     @media (max-width:860px){.av-bubble{right:auto;left:50%;top:-6%;translate:-50% 0;transform-origin:50% 100%}.av-bubble::after{left:calc(50% - 9px);clip-path:polygon(0 0,18px 0,18px 4px,14px 4px,14px 8px,11px 8px,11px 12px,7px 12px,7px 8px,4px 8px,4px 4px,0 4px)}}
+    .g-portrait-wrap:not(.av-clicked) .av-bubble{display:none!important}
     @media (prefers-reduced-motion: reduce){.av-bubble{transition:opacity .2s}.av-stage,.av-stage:hover,.av-stage.drag{transform:none;transition:none}}
     /* 7 marcas: uma linha no desktop, 4+3 no tablet */
     @media (min-width:1100px){.clients{grid-template-columns:repeat(8,1fr)}}
@@ -450,7 +451,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
       </div>
-      <span class="av-bubble" aria-hidden="true">Me clica :)</span>
+      <span class="av-bubble" aria-hidden="true"></span>
       <div class="av-ctl" id="avMoods" data-style="d" role="group" aria-label="Expressão do avatar">
         <div class="av-a"><button type="button" class="av-arrow px-notch" data-d="-1" aria-label="Anterior">&lt;</button><div class="av-a-name"><span class="av-cur"></span><div class="av-pips"></div></div><button type="button" class="av-arrow px-notch" data-d="1" aria-label="Próxima">&gt;</button></div>
         <div class="av-b"><div class="av-b-lab"></div><div class="av-b-row"></div></div>
