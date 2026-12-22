@@ -32,7 +32,7 @@ Lighthouse, notas de 0 a 100. **De 90 a 100 é bom.**
 
 CLS 0 em todas as páginas. No celular da página principal, o LCP é puxado pela animação de entrada do avatar.
 
-**Otimizações:** imagens em WebP no tamanho de exibição, `width`/`height` definidos, `loading="lazy"` fora da primeira tela, `fetchpriority="high"` na imagem principal e fontes sem bloquear a renderização. Na página principal, o peso caiu de 9,5 MB para 0,7 MB, e o desempenho no celular subiu de 48 para 89.
+**Otimizações:** imagens em WebP no tamanho de exibição, `width`/`height` definidos, `loading="lazy"` fora da primeira tela, `fetchpriority="high"` na imagem principal e fontes sem bloquear a renderização. Na página principal, o peso caiu de 9,5 MB para 0,7 MB, e o desempenho no celular subiu de 48 para 91.
 
 **Acessibilidade:** contraste WCAG 2.2 AA, landmark `main`, texto alternativo e suporte a `prefers-reduced-motion`.
 
