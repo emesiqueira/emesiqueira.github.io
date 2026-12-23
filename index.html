@@ -188,7 +188,7 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
     @keyframes cvRise { from { opacity: 0; transform: translateX(-50%) translateY(16px); } to { opacity: 1; transform: translateX(-50%); } }
     /* som ativo: sutil, sem verde-sobre-verde */
     #contactSubmit{transition:background .3s,color .3s,box-shadow .3s}#contactSubmit:disabled{background:color-mix(in oklch,var(--coral) 38%,var(--cream));color:rgba(26,15,11,.55);box-shadow:none!important;cursor:not-allowed;transform:none!important}
-    .sfx-btn[aria-pressed="true"]{color:var(--ink)!important;border-color:var(--line)!important}
+    
     /* nav some ao rolar (mobile) + botão flutuante de voltar ao topo */
     .nav{transition:transform .8s cubic-bezier(.22,.61,.36,1),opacity .8s cubic-bezier(.22,.61,.36,1),background .3s}
     .to-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;display:grid;place-items:center;background:var(--bg-3);color:var(--ink);border:1px solid var(--line);cursor:pointer;--px:4px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -243,9 +243,17 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
 .foot-v2 .mail-copy svg{width:14px;height:14px}
 .foot-v2 .copy{text-align:center;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;letter-spacing:.04em}
 .foot-v2 .copy{text-wrap:balance}
-@media (max-width:380px){.nav-right{gap:6px}.nav-right .btn{padding:7px 10px;font-size:12px}.lang-btn{padding-left:8px;padding-right:8px;gap:4px}}
+@media (max-width:380px){.nav-right{gap:6px}.nav-right .btn{padding:7px 10px;font-size:12px}}
 /* celular: primeira dobra mais leve e com respiro abaixo do menu */
-@media (max-width:760px){#hero.g-hero{padding-top:64px}#hero .g-portrait-wrap{width:min(264px,68%)}#hero .av-d{width:min(264px,100%)}#hero .av-ctl{margin-top:4px}#hero .avail{margin-top:12px}#hero .avail [data-i18n]{text-wrap:balance}}
+@media (max-width:760px){
+#hero.g-hero{padding-top:28px}
+#hero .g-portrait-wrap{width:min(240px,64%);margin-bottom:calc(14px + 53px)}
+#hero .av-ctl{top:calc(100% + 14px);left:0;right:0}
+#hero .av-d{width:100%}
+#hero .avail{margin-top:0}
+#hero .avail [data-i18n]{text-wrap:balance}
+#hero h1{font-size:clamp(30px,8.7vw,36px)!important;margin-top:12px!important;text-wrap:balance}
+}
 /* celular: faixa que rola menor, no tamanho do resto do texto */
 .marquee-track{gap:0;padding-left:0;padding-right:0;--mq-dur:78s;animation-duration:78s}.marquee-group{display:flex;flex:none;gap:56px;padding-right:56px}
 @media (max-width:760px){.marquee-track{padding:14px 0}.marquee-group{gap:28px;padding-right:28px}.marquee-item{font-size:11.5px;letter-spacing:.14em;gap:28px}}
@@ -306,10 +314,20 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
 .tA-main{margin:0;padding:clamp(26px,3.4vw,48px);background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
 .tA-main blockquote{font-family:var(--serif);font-size:clamp(20px,2.2vw,30px);line-height:1.4;color:var(--ink);text-wrap:pretty}
 .tA-main blockquote::before{content:"“";display:block;font-size:72px;line-height:.6;color:var(--mint);margin-bottom:14px}
-.tA-side{display:grid;gap:0}
-.tA-side figure{margin:0;padding:28px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:20px}
-.tA-side figure:last-child{border-bottom:1px solid var(--line)}
-.tA-side blockquote{font-size:16px;line-height:1.7;text-wrap:pretty}
+.tA-grid > .tA-main{grid-row:1 / span 2}
+.tA-s{margin:0;padding:28px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.tA-s + .tA-s{border-bottom:1px solid var(--line)}
+.tA-s blockquote{font-size:16px;line-height:1.7;text-wrap:pretty}
+@media (max-width:760px){
+  .tA-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad);scroll-padding:0 var(--pad)}
+  .tA-grid::-webkit-scrollbar{display:none}
+  .tA-grid > .tA-main,.tA-grid > .tA-s{flex:0 0 86%;scroll-snap-align:start;grid-row:auto}
+  .tA-grid > .tA-s{padding:clamp(26px,3.4vw,48px);background:var(--bg-2);border:1px solid var(--line);justify-content:space-between}
+  .tA-grid > .tA-s blockquote::before{content:"\201C";display:block;font-family:var(--serif);font-size:72px;line-height:.6;color:var(--mint);margin-bottom:14px}
+  .tA-main blockquote{font-size:19px}
+  .tA-s blockquote{font-size:16.5px}
+  .g-testi .rail-nav{margin-top:18px}
+}
 .testi-more{margin-top:36px}
 @media (max-width:820px){.tA-grid{grid-template-columns:1fr}}
 .proof{margin-top:26px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:1px solid var(--line);padding-top:18px}
@@ -328,7 +346,7 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
 .nav-links a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--ink-mute);opacity:.35;transition:background .2s,opacity .2s}
 .nav-links a:hover{color:var(--ink)}.nav-links a:hover::before{background:var(--mint);opacity:1}
 .nav-right{gap:10px}
-.sfx-btn{border-color:transparent!important;background:transparent!important}
+
 /* hero mais limpo */
 #hero h1{font-size:clamp(38px,4.4vw,62px);line-height:1.02;letter-spacing:-.025em}
 #hero .hv-meta{display:none!important}
@@ -390,7 +408,7 @@ html[data-theme="light"] .lcA-grid .lc-i:hover{background:#F7F5F1}
 .cs:has(a.cs-btn:focus-visible){outline:2px solid var(--mint);outline-offset:4px}
 .cs a.cs-btn:focus-visible{outline:none}
 </style>
-<link rel="stylesheet" href="styles/a11y.css?v=6" />
+<link rel="stylesheet" href="styles/a11y.css?v=8" />
 </head>
 <body data-immersive="x">
 <!-- Google Tag Manager (noscript) -->
@@ -424,7 +442,7 @@ html[data-theme="light"] .lcA-grid .lc-i:hover{background:#F7F5F1}
       </div>
     </div>
     <div class="lang-switch" id="langSwitch">
-      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" title="Idioma">
+      <button class="lang-btn px-notch" id="langBtn" aria-haspopup="true" aria-expanded="false" title="Idioma">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span id="langCur">PT</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="6 9 12 15 18 9"/></svg>
@@ -529,12 +547,12 @@ html[data-theme="light"] .lcA-grid .lc-i:hover{background:#F7F5F1}
 <section class="g-testi tA" id="depoimentos">
   <div class="wrap">
     <span class="eyebrow">Depoimentos</span>
-    <div class="tA-grid">
+    <div class="tA-grid" data-rail="dots">
       <figure class="tA-main"><blockquote>Trabalhar com o Emerson na MedRoom foi uma experiência incrível. Ele se destacou pelo compromisso em pesquisar e desenvolver as melhores soluções para todos os produtos, <mark>sempre pensando no usuário final</mark>.</blockquote><figcaption><span class="t-av" style="--c:var(--mint)">JV</span><span><b>João Victor Ferreira Lima</b><i>Tech Lead, MedRoom</i><i>Traduzido do inglês</i></span></figcaption></figure>
-      <div class="tA-side">
-        <figure><blockquote>Tive a oportunidade de dar ao Emerson a missão de criar uma marca, e ficou sensacional. Como sempre, ele <mark>analisou o perfil do cliente e do negócio</mark> e não teve erro.</blockquote><figcaption><span class="t-av" style="--c:#E8694A">CJ</span><span><b>Cynthia June</b><i>Diretora de clientes, Konecta</i></span></figcaption></figure>
-        <figure><blockquote>É criativo, proativo, entrega excelentes trabalhos e <mark>recebe bem qualquer tipo de feedback</mark>.</blockquote><figcaption><span class="t-av" style="--c:#B9A6E6">PA</span><span><b>Priscilla Ázara Pinheiro</b><i>Comunicação e Marketing</i></span></figcaption></figure>
-      </div>
+      
+        <figure class="tA-s"><blockquote>Tive a oportunidade de dar ao Emerson a missão de criar uma marca, e ficou sensacional. Como sempre, ele <mark>analisou o perfil do cliente e do negócio</mark> e não teve erro.</blockquote><figcaption><span class="t-av" style="--c:#E8694A">CJ</span><span><b>Cynthia June</b><i>Diretora de clientes, Konecta</i></span></figcaption></figure>
+        <figure class="tA-s"><blockquote>É criativo, proativo, entrega excelentes trabalhos e <mark>recebe bem qualquer tipo de feedback</mark>.</blockquote><figcaption><span class="t-av" style="--c:#B9A6E6">PA</span><span><b>Priscilla Ázara Pinheiro</b><i>Comunicação e Marketing</i></span></figcaption></figure>
+      
     </div>
     <a class="testi-more" href="https://www.linkedin.com/in/emesiqueira/details/recommendations/" target="_blank" rel="noopener">Ver todas as recomendações no LinkedIn <span aria-hidden="true">→</span></a>
   </div>

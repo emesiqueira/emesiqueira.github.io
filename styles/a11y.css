@@ -95,3 +95,16 @@ html.theme-vt::view-transition-new(root){mix-blend-mode:normal;z-index:2;
   animation:themeReveal .95s cubic-bezier(.65,0,.35,1) forwards}
 .theme-ov.soft{-webkit-mask:none;mask:none;animation:themeFadeIn .3s ease forwards}
 .theme-ov.out{-webkit-mask:none;mask:none;animation:none;opacity:0;transition:opacity .55s ease}
+
+/* botões do topo: mesma forma, altura, borda e hover */
+.sfx-btn,.a11y-btn,.lang-btn{--px:4px;box-sizing:border-box;height:36px;min-width:36px;width:auto;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink-soft);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.04em;transition:color .2s,border-color .2s,background-color .2s}
+.sfx-btn{padding:0}
+.sfx-btn:hover,.a11y-btn:hover,.lang-btn:hover,
+.a11y-btn[aria-expanded="true"],.lang-switch.open .lang-btn{color:var(--ink);border-color:var(--ink-mute);background:var(--bg-2)}
+.sfx-btn[aria-pressed="true"]{color:var(--ink);border-color:var(--line)}
+.sfx-btn[aria-pressed="true"]:hover{border-color:var(--ink-mute)}
+.lang-btn svg{width:14px;height:14px}
+.cv-top .a11y-btn{height:44px}
+
+/* botões de ação: mesma altura em todas as páginas */
+.btn:not(.nav-right .btn),.cv-btn{box-sizing:border-box;height:44px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
