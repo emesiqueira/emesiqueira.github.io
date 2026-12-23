@@ -81,5 +81,17 @@ html[data-theme="light"] .cv-top .a11y-btn{border-color:rgba(20,19,24,.16);color
 html[data-theme="light"] .cv-top .a11y-pop{--bg-2:#fff;--ink:#141318;--ink-soft:#45444C;--ink-mute:#66656D;--line:rgba(20,19,24,.12);--mint:#B8432A;--bg:#fff}
 
 /* ===== Transição de tema ===== */
-html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
-html.theme-vt::view-transition-new(root){z-index:2}
+@property --tr{syntax:'<length>';inherits:true;initial-value:0px}
+@keyframes themeReveal{from{--tr:0px}to{--tr:var(--tR,2400px)}}
+@keyframes themeFadeIn{from{opacity:0}to{opacity:1}}
+html.theme-vt::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html.theme-vt::view-transition-new(root){mix-blend-mode:normal;z-index:2;
+  -webkit-mask:radial-gradient(circle at var(--tx) var(--ty),#000 calc(var(--tr) - 160px),transparent var(--tr));
+          mask:radial-gradient(circle at var(--tx) var(--ty),#000 calc(var(--tr) - 160px),transparent var(--tr));
+  animation:themeReveal 1.05s cubic-bezier(.65,0,.35,1) forwards}
+.theme-ov{position:fixed;inset:0;z-index:2147483000;pointer-events:none;
+  -webkit-mask:radial-gradient(circle at var(--tx) var(--ty),#000 calc(var(--tr) - 160px),transparent var(--tr));
+          mask:radial-gradient(circle at var(--tx) var(--ty),#000 calc(var(--tr) - 160px),transparent var(--tr));
+  animation:themeReveal .95s cubic-bezier(.65,0,.35,1) forwards}
+.theme-ov.soft{-webkit-mask:none;mask:none;animation:themeFadeIn .3s ease forwards}
+.theme-ov.out{-webkit-mask:none;mask:none;animation:none;opacity:0;transition:opacity .55s ease}

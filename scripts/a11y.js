@@ -44,25 +44,22 @@
     if(p.motion){p.theme=nt;apply();return;}                     /* "Menos animação" no site: troca direta */
     var osReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
-        R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
-    var from='circle(0px at '+x+'px '+y+'px)',to='circle('+R+'px at '+x+'px '+y+'px)';
-    /* 1) navegadores com View Transitions: a página nova se revela em círculo a partir do botão */
+        R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+160;
+    d.style.setProperty('--tx',x+'px');d.style.setProperty('--ty',y+'px');d.style.setProperty('--tR',R+'px');
+    var done=function(){d.classList.remove('theme-vt');};
+    /* 1) navegadores com View Transitions: a página nova se revela num círculo de borda suave */
     if(document.startViewTransition&&!osReduce){
       d.classList.add('theme-vt');
       var t=document.startViewTransition(function(){p.theme=nt;apply();});
-      t.ready.then(function(){d.animate({clipPath:[from,to]},{duration:650,easing:'cubic-bezier(.25,.8,.25,1)',pseudoElement:'::view-transition-new(root)'});});
-      t.finished.then(function(){d.classList.remove('theme-vt')},function(){d.classList.remove('theme-vt')});
+      t.finished.then(done,done);
       return;
     }
-    /* 2) demais navegadores: um círculo da cor nova cresce a partir do botão e depois some */
-    var ov=document.createElement('div');ov.setAttribute('aria-hidden','true');
-    ov.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:'+(nt==='light'?'#FFFFFF':'#141318');
+    /* 2) demais navegadores: um círculo da cor nova cresce a partir do botão e depois se dissolve */
+    var ov=document.createElement('div');ov.setAttribute('aria-hidden','true');ov.className='theme-ov'+(osReduce?' soft':'');
+    ov.style.background=nt==='light'?'#FFFFFF':'#141318';
     document.body.appendChild(ov);
-    var grow=osReduce?ov.animate({opacity:[0,1]},{duration:160,fill:'forwards'})
-                     :ov.animate({clipPath:[from,to]},{duration:520,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'});
-    grow.onfinish=function(){p.theme=nt;apply();
-      var out=ov.animate({opacity:[1,0]},{duration:osReduce?160:260,easing:'ease-out',fill:'forwards'});
-      out.onfinish=function(){ov.remove()};};
+    var swap=function(){p.theme=nt;apply();ov.classList.add('out');setTimeout(function(){ov.remove()},700);};
+    ov.addEventListener('animationend',function h(e){if(e.animationName==='themeReveal'||e.animationName==='themeFadeIn'){ov.removeEventListener('animationend',h);swap();}});
   })});
   function step(n){var i=FS.indexOf(p.fs||'0')+n;if(i<0||i>=FS.length)return;p.fs=FS[i];apply()}
   document.getElementById('fsDown').addEventListener('click',function(){step(-1)});
