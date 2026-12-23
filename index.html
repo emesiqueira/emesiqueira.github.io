@@ -362,9 +362,15 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
 :root{--sec:clamp(104px,11vw,160px)}
 .g-projects,.g-testi,.g-about,.g-tree,.g-contact{padding-top:calc(var(--sec) / 2)!important;padding-bottom:calc(var(--sec) / 2)!important}
 .g-contact{padding-top:calc(var(--sec) / 2 + 14px)!important}
-.lcA-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:28px;background:#E6E2DA;border:1px solid #E6E2DA;border-radius:14px;overflow:hidden}
-.lcA-grid .lc-i{display:grid;place-items:center;background:#fff;height:128px;transition:background .3s}
-.lcA-grid .lc-i:hover{background:#F7F5F1}
+.lcA-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:28px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lcA-grid .lc-i{display:grid;place-items:center;background:var(--bg-2);height:128px;transition:background .3s}
+.lcA-grid .lc-i:hover{background:var(--bg-3)}
+.lcA-grid .lc-l{display:none}
+html[data-theme="light"] .lcA-grid .lc-l{display:block}
+html[data-theme="light"] .lcA-grid .lc-d{display:none}
+html[data-theme="light"] .lcA-grid{background:#E6E2DA;border-color:#E6E2DA}
+html[data-theme="light"] .lcA-grid .lc-i{background:#fff}
+html[data-theme="light"] .lcA-grid .lc-i:hover{background:#F7F5F1}
 .lcA-grid .lc-i img{height:var(--hc);width:auto;max-width:82%;object-fit:contain}
 @media (max-width:760px){.lcA-grid{grid-template-columns:repeat(2,1fr)}.lcA-grid .lc-i{height:96px}}
 .marquee + section.wrap{padding-top:clamp(40px,5vw,64px)!important;padding-bottom:calc(var(--sec) / 2)!important}
@@ -553,7 +559,7 @@ html[data-motion="reduce"] .marquee-track,html[data-motion="reduce"] [class*="ma
 <!-- CLIENTS -->
 <section class="wrap lcA" style="padding: clamp(40px,5vw,64px) var(--pad);">
   <p class="clients-label">Marcas com que trabalhei</p>
-  <div class="lcA-grid"><div class="lc-i" style="--hc:36px"><img src="assets/color/business-6.webp" width="164" height="72" loading="lazy" alt="Ânima Educação" /></div><div class="lc-i" style="--hc:44px"><img src="assets/color/business-5.webp" width="150" height="88" loading="lazy" alt="Cervejaria Colorado" /></div><div class="lc-i" style="--hc:42px"><img src="assets/color/business-2.webp" width="154" height="84" loading="lazy" alt="Corona" /></div><div class="lc-i" style="--hc:20px"><img src="assets/color/business-3.webp" width="174" height="40" loading="lazy" alt="IVECO" /></div><div class="lc-i" style="--hc:26px"><img src="assets/color/business-7.webp" width="224" height="52" loading="lazy" alt="MedRoom" /></div><div class="lc-i" style="--hc:32px"><img src="assets/color/business-4.webp" width="199" height="64" loading="lazy" alt="New Holland Agriculture" /></div><div class="lc-i" style="--hc:46px"><img src="assets/color/business-1.webp" width="109" height="92" loading="lazy" alt="PUC Minas" /></div><div class="lc-i" style="--hc:38px"><img src="assets/color/business-8.webp" width="225" height="74" loading="lazy" alt="Rede Sagrado" /></div></div>
+  <div class="lcA-grid"><div class="lc-i" style="--hc:36px"><img class="lc-d" src="assets/color-dark/business-6.webp" width="164" height="72" loading="lazy" alt="Ânima Educação" /><img class="lc-l" src="assets/color/business-6.webp" width="164" height="72" loading="lazy" alt="Ânima Educação" /></div><div class="lc-i" style="--hc:44px"><img class="lc-d" src="assets/color-dark/business-5.webp" width="150" height="88" loading="lazy" alt="Cervejaria Colorado" /><img class="lc-l" src="assets/color/business-5.webp" width="150" height="88" loading="lazy" alt="Cervejaria Colorado" /></div><div class="lc-i" style="--hc:42px"><img class="lc-d" src="assets/color-dark/business-2.webp" width="154" height="84" loading="lazy" alt="Corona" /><img class="lc-l" src="assets/color/business-2.webp" width="154" height="84" loading="lazy" alt="Corona" /></div><div class="lc-i" style="--hc:20px"><img class="lc-d" src="assets/color-dark/business-3.webp" width="174" height="40" loading="lazy" alt="IVECO" /><img class="lc-l" src="assets/color/business-3.webp" width="174" height="40" loading="lazy" alt="IVECO" /></div><div class="lc-i" style="--hc:26px"><img class="lc-d" src="assets/color-dark/business-7.webp" width="224" height="52" loading="lazy" alt="MedRoom" /><img class="lc-l" src="assets/color/business-7.webp" width="224" height="52" loading="lazy" alt="MedRoom" /></div><div class="lc-i" style="--hc:32px"><img class="lc-d" src="assets/color-dark/business-4.webp" width="199" height="64" loading="lazy" alt="New Holland Agriculture" /><img class="lc-l" src="assets/color/business-4.webp" width="199" height="64" loading="lazy" alt="New Holland Agriculture" /></div><div class="lc-i" style="--hc:46px"><img class="lc-d" src="assets/color-dark/business-1.webp" width="109" height="92" loading="lazy" alt="PUC Minas" /><img class="lc-l" src="assets/color/business-1.webp" width="109" height="92" loading="lazy" alt="PUC Minas" /></div><div class="lc-i" style="--hc:38px"><img class="lc-d" src="assets/color-dark/business-8.webp" width="235" height="76" loading="lazy" alt="Rede Sagrado" /><img class="lc-l" src="assets/color/business-8.webp" width="225" height="74" loading="lazy" alt="Rede Sagrado" /></div></div>
 </section>
 
 <!-- PROJECTS -->
