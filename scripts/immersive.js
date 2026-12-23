@@ -3,7 +3,7 @@
 (function () {
   var body = document.body;
   var mode = (body.dataset.immersive || 'a').toLowerCase();
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-motion')==='reduce');
   // x = híbrido escolhido: véu do A + números do B + foco e progresso do C
   var f = {
     counters: mode === 'b' || mode === 'x',

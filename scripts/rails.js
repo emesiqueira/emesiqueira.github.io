@@ -3,7 +3,7 @@
    [data-rail="tabs"]  -> abas nomeadas, lidas do primeiro h3/h4 de cada painel
    O <nav> vive no elemento apontado por data-rail-nav (ou é criado após a trilha). */
 (function () {
-  var reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var reduce = (window.matchMedia("(prefers-reduced-motion:reduce)").matches || document.documentElement.getAttribute('data-motion')==='reduce');
   var mqs = {};
   function mqFor(rail) {
     var bp = rail.getAttribute("data-rail-bp") || "760";

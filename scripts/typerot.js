@@ -3,7 +3,7 @@
 (function () {
   var el = document.getElementById("typeRot");
   if (!el) return;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute('data-motion')==='reduce');
   var TYPE = 62, ERASE = 28, HOLD = 2200, GAP = 420;
   var phrases = [], idx = 0, timer = null, running = false;
 

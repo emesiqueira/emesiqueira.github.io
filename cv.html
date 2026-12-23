@@ -34,7 +34,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .entry-row{flex-wrap:wrap;gap:2px 12px}
   .cv-top{padding:12px 16px}
 }
-:root{--ink:#16130f;--ink-soft:#3d372e;--ink-mute:#6b6055;--line:rgba(0,0,0,.16);--line-soft:rgba(0,0,0,.08);--accent:#1f7a4d;--accent-2:#5c449e;--display:'Space Grotesk',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--label:'Space Grotesk',system-ui,sans-serif}
+:root{--ink:#16130f;--ink-soft:#3d372e;--ink-mute:#6b6055;--line:rgba(0,0,0,.16);--line-soft:rgba(0,0,0,.08);--accent:#16130f;--accent-2:#16130f;--display:'Space Grotesk',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--label:'Space Grotesk',system-ui,sans-serif}
 /* barra de tela — não existe no papel */
 .cv-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 22px;background:#141318;border-bottom:1px solid rgba(236,228,214,.1)}
 .cv-top .brand{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;color:#ECE4D6;text-decoration:none}
@@ -141,7 +141,7 @@ p strong{color:var(--ink);font-weight:600}
   <a class="brand" href="./">Emerson</a>
   <div class="cv-top-actions">
     <a class="cv-btn cv-btn-ghost" href="./">Voltar</a>
-    <a class="cv-btn cv-btn-mint" id="cvDownload" href="assets/cv/Curriculo-Emerson-Siqueira-pt.pdf" download="Curriculo-Emerson-Siqueira.pdf">Baixar PDF</a>
+    <a class="cv-btn cv-btn-mint" id="cvDownload" href="assets/cv/Curriculo-Emerson-Siqueira-pt.pdf?v=2" download="Curriculo-Emerson-Siqueira.pdf">Baixar PDF</a>
   </div>
 </div>
 
@@ -275,7 +275,7 @@ p strong{color:var(--ink);font-weight:600}
 <script src="doc-page.js"></script>
 <script>
   /* botão Baixar PDF aponta para o PDF com texto no idioma atual */
-  (function(){ var a=document.getElementById('cvDownload'); if(!a) return; var lg=new URLSearchParams(location.search).get('lang'); try{ lg=lg||localStorage.getItem('emerson-lang'); }catch(_){} if(['pt','en','es'].indexOf(lg)<0) lg='pt'; a.href='assets/cv/Curriculo-Emerson-Siqueira-'+lg+'.pdf'; })();
+  (function(){ var a=document.getElementById('cvDownload'); if(!a) return; var lg=new URLSearchParams(location.search).get('lang'); try{ lg=lg||localStorage.getItem('emerson-lang'); }catch(_){} if(['pt','en','es'].indexOf(lg)<0) lg='pt'; a.href='assets/cv/Curriculo-Emerson-Siqueira-'+lg+'.pdf?v=2'; })();
 </script>
 <script>
   (function () {
