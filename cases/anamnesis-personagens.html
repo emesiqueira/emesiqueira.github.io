@@ -10,6 +10,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8" />
+<script>/* preferências de acessibilidade aplicadas antes da pintura */
+(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('em-a11y')||'{}');
+if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dataset.contrast='high';if(p.motion)d.dataset.motion='reduce';}catch(_){}})();</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MedRoom Anamnesis: criação de personagens · Emerson Siqueira</title>
   <meta name="description" content="Case: área de criação de personagens do MedRoom Anamnesis, com referências de jogos, design system do produto e termos validados com médico." />
@@ -179,6 +183,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         a.appendChild(r);
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
 </script>
+<link rel="stylesheet" href="../styles/a11y.css?v=4" />
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -205,7 +210,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section class="cz" aria-label="Tela final">
     <figure class="cz-full" style="margin-top:0">
-      <picture><source media="(max-width: 600px)" srcset="../assets/cases/personagens/capa-m.webp" width="1700" height="930" /><img src="../assets/cases/personagens/capa.webp" width="2000" height="1120" alt="Tela de criação de personagem com os componentes destacados: barra de grupos no topo, tipo de corpo e idade à esquerda, estatura e volumes à direita e a barra de girar e visões embaixo, sobre o paciente virtual no novo consultório." fetchpriority="high" /></picture>
+      <picture><source media="(max-width: 600px)" srcset="../assets/cases/personagens/capa-m.webp" data-light-srcset="../assets/cases/personagens/capa-light-m.webp" width="1700" height="930" /><img src="../assets/cases/personagens/capa.webp" srcset="../assets/cases/personagens/capa.webp" data-light-srcset="../assets/cases/personagens/capa-light.webp" width="2000" height="1120" alt="Tela de criação de personagem com os componentes destacados: barra de grupos no topo, tipo de corpo e idade à esquerda, estatura e volumes à direita e a barra de girar e visões embaixo, sobre o paciente virtual no novo consultório." fetchpriority="high" /></picture>
     </figure>
     <dl class="cz-meta">
       <div><dt>Papel</dt><dd>Product Designer</dd></div>
@@ -347,5 +352,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </main>
 
 <style>.tl{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.tl:hover{color:var(--mint)}</style>
+<script src="../scripts/a11y.js?v=5" defer></script>
 </body>
 </html>
