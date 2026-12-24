@@ -133,6 +133,7 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
       .cz-refs { columns: 2 140px; }
       .ba { aspect-ratio: 4 / 3; }
     }
+    @media (max-width: 600px) { .cz-dec .cz-pair { grid-template-columns: 1fr; gap: 18px; } }
   </style>
   <style>
     /* decisões: texto + par de imagens (antes / depois) */
@@ -183,7 +184,7 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
         a.appendChild(r);
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
 </script>
-<link rel="stylesheet" href="../styles/a11y.css?v=8" />
+<link rel="stylesheet" href="../styles/a11y.css?v=9" />
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -203,7 +204,7 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
 
 <main>
   <header class="cz cz-hero">
-    <span class="cz-eyebrow">MedRoom Anamnesis</span>
+    <span class="cz-eyebrow">MedRoom Anamnesis · UX/UI</span>
     <h1>Criação de personagens para novos casos</h1>
     <p class="lead">Uma área onde os professores podem criar os próprios pacientes virtuais, para usar em casos de anamnese criados por eles.</p>
   </header>
@@ -218,7 +219,7 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
       <div><dt>Com quem</dt><dd>Time acadêmico, equipe 3D e médicos</dd></div>
       <div><dt>Ferramentas</dt><dd>Figma, IA generativa e design system</dd></div>
       <div><dt>Etapas</dt><dd>Pesquisa, desenvolvimento, teste e entrega</dd></div>
-      <div><dt>Ano</dt><dd>2026</dd></div>
+      <div><dt>Ano e duração</dt><dd>2026, 1 mês</dd></div>
     </dl>
   </section>
 
@@ -267,8 +268,8 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
         <p>A V1 tinha só as opções de corpo e pele, e todas couberam nas laterais da tela. Como já sabíamos que rosto, roupa e outros itens entrariam em breve, deixei desenhada a barra superior. A partir da V2, ela separa as opções em grupos sem mudar a estrutura da tela, o que facilita o desenvolvimento das próximas versões.</p>
       </div>
       <div class="cz-pair">
-        <figure><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v1-final-corpo.webp" alt="Primeira versão: opções de corpo e pele nas laterais, sem barra superior." loading="lazy" /><figcaption>V1: todas as opções à vista na tela</figcaption></figure>
-        <figure><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v2-final-corpo.webp" alt="Próxima versão: barra superior com Corpo, Pele e idade, Rosto e Roupa." loading="lazy" /><figcaption>V2: opções agrupadas na barra superior</figcaption></figure>
+        <figure><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v1-final-corpo.webp?v=2" alt="V1: tipo de corpo, estatura e volumes corporal e muscular à esquerda, tom de pele e ajuste do tom à direita, sem barra superior." loading="lazy" /><figcaption>V1: todas as opções à vista na tela</figcaption></figure>
+        <figure><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v2-final-corpo.webp?v=2" alt="V2: barra superior com Corpo, Pele e idade, Rosto e Roupa; tipo de corpo e idade à esquerda, estatura e volumes à direita." loading="lazy" /><figcaption>V2: opções agrupadas na barra superior</figcaption></figure>
       </div>
     </div>
 
@@ -342,12 +343,12 @@ if(p.theme)d.dataset.theme=p.theme;if(p.fs)d.dataset.fs=p.fs;if(p.contrast)d.dat
       <h2 id="s4">Resultado</h2>
       <p class="body">Os professores passam a criar os próprios pacientes para novos casos, que aparecem no <a class="tl" href="anamnesis-consultorio.html">novo consultório</a>. A V1 começa com corpo e pele, e a V2 está pronta para receber outras opções.</p>
     </div>
-    <figure class="cz-full"><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v2-final-rosto.webp" alt="V2, visão de rosto: paciente em plano médio, com a barra superior." loading="lazy" /><figcaption class="cz-cap">V2, visão de rosto, com a barra superior.</figcaption></figure>
+    <figure class="cz-full"><img width="1920" height="1080" decoding="async" src="../assets/cases/personagens/v2-final-rosto.webp?v=2" alt="V2, visão de rosto: paciente em plano médio, com a barra superior e as opções de corpo e formato nas laterais." loading="lazy" /><figcaption class="cz-cap">V2, visão de rosto, com a barra superior.</figcaption></figure>
   </section>
 
   <nav class="cz cz-end" aria-label="Navegação entre páginas">
     <a class="btn btn-ghost" href="../#projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar ao portfólio</a>
-    <a class="btn btn-mint" href="anamnesis-consultorio.html">Case anterior: consultório virtual <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <a class="btn btn-mint" href="pesquisa-residentes.html">Próximo case: pesquisa com residentes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
   </nav>
 </main>
 

@@ -13,7 +13,7 @@ html[data-theme="light"] .t-av{background:color-mix(in srgb,var(--c) 18%,#fff);c
 html[data-theme="light"] .btn-ghost{border-color:rgba(20,19,24,.16)}
 html[data-theme="light"] .btn-ghost:hover,html[data-theme="light"] .btn-ghost:focus-visible{background:var(--bg-3);border-color:var(--bg-3);color:var(--ink)}
 html[data-theme="light"] .foot-v2{position:relative;background:#EFE6D6;border-top:0!important}
-html[data-theme="light"] .foot-avatar{background:#E9DBC4;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(20,19,24,.08)}
+html[data-theme="light"] .foot-avatar{background:#E9DBC4;box-shadow:none}
 html[data-theme="light"] .foot-v2 .social{transition:background .2s,color .2s}
 html[data-theme="light"] .foot-v2 .social:hover{background:#fff;color:var(--ink)}
 html[data-theme="light"] .foot-v2 .copy{border-top-color:rgba(20,19,24,.10)}
